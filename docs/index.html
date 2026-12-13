@@ -266,9 +266,11 @@ function render(b) {
 
   let rt = "";
   if (T(b, "risk_comment")) rt += `<p>${esc(T(b, "risk_comment"))}</p>`;
-  if (T(b, "naturel")) rt += `<p><b>Naturligt utlösta laviner:</b> ${esc(T(b, "naturel"))}</p>`;
-  if (T(b, "accidentel")) rt += `<p><b>Människoutlösta laviner:</b> ${esc(T(b, "accidentel"))}</p>`;
-  if (T(b, "resume")) rt += fmt(T(b, "resume"), b.fr?.resume);
+  // Bulletinen har samma info i NATUREL/ACCIDENTEL och i RESUME: visa bara en av dem.
+  if (T(b, "naturel") || T(b, "accidentel")) {
+    if (T(b, "naturel")) rt += `<p><b>Naturligt utlösta laviner:</b> ${esc(T(b, "naturel"))}</p>`;
+    if (T(b, "accidentel")) rt += `<p><b>Människoutlösta laviner:</b> ${esc(T(b, "accidentel"))}</p>`;
+  } else if (T(b, "resume")) rt += fmt(T(b, "resume"), b.fr?.resume);
   if (T(b, "slopes_comment")) rt += `<p>${esc(T(b, "slopes_comment"))}</p>`;
   $("risktext").innerHTML = rt;
 
