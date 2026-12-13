@@ -1,0 +1,25 @@
+# Ordlista för översättningen: fransk fras = svensk term
+# En rad per term. Längre fraser vinner över kortare. Rader som börjar med # ignoreras.
+# Efter en ändring: kör "Run workflow" under Actions så översätts bulletinen om.
+
+en cours de formation = under bildning
+en formation = under bildning
+transport de neige = snödrev
+neige soufflée = vindtransporterad snö
+croûte de regel = smältfrysskare
+croûte ventée = vindpressad skare
+croûte = skare
+neige dure = hård snö
+poudreuse = pudersnö
+ruptures de pente = konvexa brytpunkter
+rupture de pente = konvex brytpunkt
+combes = svackor
+pentes raides = branta sluttningar
+versants = sluttningar
+avec le transport en cours = i samband med pågående snödrev
+transport en cours = pågående snödrev
+départs de plaques = flaklaviner
+départ de plaque = flaklavin
+départs = utlösningar
+départ = utlösning
+transport de neige par le vent = snödrev

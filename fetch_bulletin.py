@@ -92,8 +92,29 @@ GLOSSARY = [
     ("hors-piste", "utanför pist"),
     ("hors piste", "utanför pist"),
 ]
-_GLOSS = {fr.lower(): sv for fr, sv in GLOSSARY}
-_GLOSS_RE = re.compile("|".join(re.escape(fr) for fr, _ in sorted(GLOSSARY, key=lambda g: -len(g[0]))),
+
+
+def _load_ordlista(path: Path) -> list:
+    """Läser ordlista.txt: en rad per term, 'fransk fras = svensk term'. # = kommentar."""
+    out = []
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.split("#", 1)[0].strip()
+            if "=" in line:
+                fr, sv = (x.strip() for x in line.split("=", 1))
+                if fr and sv:
+                    out.append((fr, sv))
+    except FileNotFoundError:
+        pass
+    return out
+
+
+# ordlista.txt går före de inbyggda termerna om samma fras finns i båda
+GLOSSARY = _load_ordlista(ROOT / "ordlista.txt") + GLOSSARY
+_GLOSS = {}
+for _fr, _sv in GLOSSARY:
+    _GLOSS.setdefault(_fr.lower(), _sv)
+_GLOSS_RE = re.compile("|".join(re.escape(fr) for fr in sorted(_GLOSS, key=len, reverse=True)),
                        re.IGNORECASE)
 
 
@@ -110,6 +131,7 @@ SV_FIXES = [
     (r"\bsnöpackningen\b", "snötäcket"), (r"\bsnöpackning\b", "snötäcke"),
     (r"\bsnömanteln\b", "snötäcket"), (r"\bsnömantel\b", "snötäcke"),
     (r"\bspontana avgångar\b", "naturligt utlösta laviner"),
+    (r"\bunder träning\b", "under bildning"), (r"\bi träning\b", "under bildning"),
 ]
 
 
@@ -311,6 +333,9 @@ def main() -> int:
     ap.add_argument("--offline", help="läs XML från fil i stället för API:et")
     ap.add_argument("--force", action="store_true", help="översätt även om bulletinen är oförändrad")
     args = ap.parse_args()
+    # Manuell körning (Run workflow) översätter alltid om, t.ex. efter ändrad ordlista
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        args.force = True
 
     status = {"last_checked": now_iso(), "ok": False, "message": ""}
     previous = load_json(DATA / "latest.json")
