@@ -1,0 +1,9 @@
+{
+  "name": "Lavinläget Mont-Blanc",
+  "short_name": "Lavin MB",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#0f2a3d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

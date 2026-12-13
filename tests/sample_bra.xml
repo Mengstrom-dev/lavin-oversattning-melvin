@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Exempelbulletin för lokalt test, uppbyggd efter Météo-Frances XML-format. Använd inte som prognos. -->
+<BULLETINS_NEIGE_AVALANCHE TYPEBULLETIN="BRA" ID="3" MASSIF="MONT-BLANC" DATEBULLETIN="2026-12-12T16:00:00" DATEECHEANCE="2026-12-13T18:00:00" DATEVALIDITE="2026-12-13T18:00:00" DATEDIFFUSION="2026-12-12T16:05:00" AMENDEMENT="false">
+  <DateValidite>2026-12-13T18:00:00</DateValidite>
+  <CARTOUCHERISQUE>
+    <RISQUE RISQUE1="2" EVOLURISQUE1="" LOC1="&lt;2000" ALTITUDE="2000" RISQUE2="3" EVOLURISQUE2="" LOC2="&gt;2000" RISQUEMAXI="3" COMMENTAIRE="Au-dessus de 2000m indice de risque marqué, plus bas indice limité." RISQUEMAXIJ2="3" DATE_RISQUE_J2="2026-12-14T00:00:00"/>
+    <PENTE NE="true" E="true" SE="true" S="false" SW="true" W="true" NW="true" N="true" COMMENTAIRE=""/>
+    <ACCIDENTEL>Plaques dans la neige récente.</ACCIDENTEL>
+    <NATUREL>En neige humide et à haute altitude.</NATUREL>
+    <RESUME></RESUME>
+    <AVIS></AVIS>
+    <VIGILANCE></VIGILANCE>
+    <RisqueJ2>Indice de risque marqué</RisqueJ2>
+    <CommentaireRisqueJ2>Le vent se renforce en altitude, créant de nouvelles instabilités. Risque en augmentation.</CommentaireRisqueJ2>
+  </CARTOUCHERISQUE>
+  <STABILITE>
+    <SitAvalTyp SAT1="2" SAT2="3"/>
+    <TEXTE>INSTABILITÉS DANS LA NEIGE RÉCENTE VENTÉE.
+Déclenchements provoqués :
+* Plaques dans la neige récente ventée, dans les zones d'accumulation formées par le vent de N/NW. Elles sont plus nombreuses, épaisses et parfois loin des crêtes/sommets en montant en altitude. Ces plaques sont plus sensibles au-dessus de 2000 m, dans les pentes W/N/E, dû à la présence d'une sous-couche fragile persistante. Taille 1 à 2 (petite à moyenne).
+Observables : épaisseur de neige fraîche, zones d'accumulations, fissures sous les skis...
+* Vers 3000/3500 m : présence localisée d'une couche fragile persistante enfouie, à fortiori dans les pentes qui étaient en glace en octobre. Le déclenchement d'une plaque épaisse est peu probable à ski, mais pas impossible lors d'une avalanche en cascade. Taille 3 (grande).
+
+Départs spontanés :
+* Quelques départs de plaques à vent, au-dessus de 2800/3000 m, sous l'effet du transport de neige par le fort vent de NW. Taille 1 à 2.
+* Départs en neige humide, en dessous de 1900 m, majoritairement dans les versants W/N/E, plus rarement en versants S. Taille 1, rarement 2.</TEXTE>
+  </STABILITE>
+  <QUALITE>
+    <TEXTE>Enneigement :
+Pour la saison, l'enneigement est correct sous 2000 m et bon au-dessus de 2000 m.
+On peut chausser les skis au-dessus de 1300 m. Il reste encore quelques cailloux qui ne sont pas ou à peine recouvert de neige.
+
+Qualité de la neige dimanche :
+* En dessous de 1800/1900 m : 10/20 cm de neige récente s'humidifiant de plus en plus au cours de la journée.
+* Au-dessus de 2800/3000 m : 25/35 cm de neige récente très ventée. De nombreuses accumulations se forment sous le fort vent de NW.</TEXTE>
+  </QUALITE>
+  <ENNEIGEMENT DATE="2026-12-12T00:00:00" LimiteSud="1000" LimiteNord="1000">
+    <NIVEAU ALTI="1500" N="70" S="45"/>
+    <NIVEAU ALTI="2000" N="130" S="120"/>
+    <NIVEAU ALTI="2500" N="165" S="155"/>
+  </ENNEIGEMENT>
+  <NEIGEFRAICHE ALTITUDESS="1800">
+    <NEIGE24H DATE="2026-12-09T06:00:00" SS24Min="0" SS24Max="0"/>
+    <NEIGE24H DATE="2026-12-10T06:00:00" SS24Min="5" SS24Max="10"/>
+    <NEIGE24H DATE="2026-12-11T06:00:00" SS24Min="25" SS24Max="30"/>
+    <NEIGE24H DATE="2026-12-12T06:00:00" SS24Min="2" SS24Max="3"/>
+    <NEIGE24H DATE="2026-12-13T06:00:00" SS24Min="0" SS24Max="0"/>
+    <NEIGE24H DATE="2026-12-14T06:00:00" SS24Min="2" SS24Max="3"/>
+  </NEIGEFRAICHE>
+  <METEO ALTITUDEVENT1="2000" ALTITUDEVENT2="4000">
+    <COMMENTAIRE>Faibles chutes de neige. Température à 2000 m : -6/0°C, à 4000 m : -15/-13°C.</COMMENTAIRE>
+    <ECHEANCE DATE="2026-12-13T00:00:00" FF1="15" DD1="NW" FF2="50" DD2="NW" ISO0="1800" PLUIENEIGE="-1" TEMPSSENSIBLE="80" MERNUAGES="-1"/>
+    <ECHEANCE DATE="2026-12-13T06:00:00" FF1="20" DD1="NW" FF2="60" DD2="NW" ISO0="1900" PLUIENEIGE="1600" TEMPSSENSIBLE="61" MERNUAGES="-1"/>
+    <ECHEANCE DATE="2026-12-13T12:00:00" FF1="25" DD1="NW" FF2="80" DD2="NW" ISO0="1800" PLUIENEIGE="1500" TEMPSSENSIBLE="61" MERNUAGES="-1"/>
+    <ECHEANCE DATE="2026-12-13T18:00:00" FF1="25" DD1="NW" FF2="90" DD2="NW" ISO0="1700" PLUIENEIGE="-1" TEMPSSENSIBLE="3" MERNUAGES="-1"/>
+  </METEO>
+</BULLETINS_NEIGE_AVALANCHE>
