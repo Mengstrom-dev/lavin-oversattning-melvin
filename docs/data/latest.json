@@ -1,0 +1,165 @@
+{
+  "massif": "Mont-Blanc",
+  "date_bulletin": "2026-12-13T16:00:00",
+  "date_validite": "2026-12-14T18:00:00",
+  "amendement": false,
+  "risk": {
+    "r1": 2,
+    "loc1": "<2100",
+    "r2": 3,
+    "loc2": ">2100",
+    "altitude": 2100,
+    "max": 3,
+    "max_j2": 3,
+    "date_j2": "2026-12-15T00:00:00",
+    "label_j2": "Indice de risque marqué"
+  },
+  "slopes": {
+    "N": true,
+    "NE": true,
+    "E": true,
+    "SE": true,
+    "S": true,
+    "SW": true,
+    "W": true,
+    "NW": true
+  },
+  "fr": {
+    "risk_comment": "Au-dessus de 2100m indice de risque marqué, plus bas indice limité.",
+    "resume": "Départs spontanés : Quelques départs de plaques avec le transport en cours.\nDéclenchements skieurs : Plaques à vent en cours de formation.",
+    "naturel": "Quelques départs de plaques avec le transport en cours.",
+    "accidentel": "Plaques à vent en cours de formation.",
+    "trend_j2": "Hausse importante des températures. Risque de départs spontané en augmentation.",
+    "titre": "Nouvelles plaques à vent dans la neige récente.",
+    "stabilite": "Nouvelles plaques à vent dans la neige récente.\n\nDéclenchements provoqués :\n* Plaques à vent en cours de formation dans la neige récente au-dessus de 2200 m. Plus nombreuses, plus épaisses et parfois loin des crêtes en montant en altitude, se formant avec le vent de NW puis NE. Ces plaques sont encore plus sensibles dans les pentes W/N/E dû à la présence d'une sous-couche fragile persistante. Taille 1 à 2 (petite à moyenne). Quelques plaques à vent sont également possibles entre 1900 et 2200 m, elles sont moins nombreuses et moins volumineuses.\nObservables : épaisseur de neige fraiche, zones d'accumulations, fissures sous les skis…\n* Vers 3000/3500 m : présence localisée d'une couche fragile persistante enfouie, à fortiori dans les pentes qui étaient en glace en octobre. Le déclenchement d'une plaque épaisse est peu probable à ski, mais pas impossible lors d'une avalanche en cascade. Taille 3 (grande).\n\nDéparts spontanés :\n* Quelques départs de plaques à vent, au-dessus de 2200 m, sous l'effet du transport de neige par le vent. Taille 1, parfois 2. Ces départs sont plus nombreux en montant en altitude où le transport de neige est plus important.\n* Rares départs en neige humide, en dessous de 1900 m. Taille 1, rarement 2. Ces départs sont plus nombreux au fil de la journée, lorsque l'humidification progresse dans le manteau neigeux.",
+    "qualite": "Enneigement :\nPour la saison, l’enneigement est correct sous 2000 m et bon au-dessus de 2000 m.\nOn peut chausser les skis au-dessus de 1300 m. Il reste encore quelques cailloux qui ne sont pas ou à peine recouvert de neige. Quantité de neige beaucoup plus faible en forêt. En haute montagne, les glaciers ne sont pas encore totalement bouchés.\n\nQualité de la neige lundi :\n* En dessous de 1800/1900 m : 10/15 cm de neige récente croutée en matinée puis s'humidifiant au fil des heures. Elle repose sur un fond de neige dure regelée jusqu'à 1500 m environ, sans sous couche en dessous de 1300/1500 m.\n* Au-dessus de 1900 m : 25/30 cm de neige récente, encore légère dans les combes et secteurs abrités, travaillée par le vent dans les zones exposées et en montant en altitude. Elle repose sur un fond dense en adret et sur de la vieille poudreuse en ubacs.\n* Au-dessus de 2800/3000 m : 25/30 cm de neige récente très ventée. De nombreuses accumulations se forment sous le fort vent de N/NE.",
+    "meteo": "Plutôt beau en matinée, passages nuageux l'après-midi. Températures à 2000 m : -4/3°C, à 4000 m : -10/-5°C."
+  },
+  "sat": [
+    "2"
+  ],
+  "snow": {
+    "date": "2026-12-13T00:00:00",
+    "limite_nord": 1000,
+    "limite_sud": 1000,
+    "levels": [
+      {
+        "alt": 1500,
+        "n": 70,
+        "s": 45
+      },
+      {
+        "alt": 2000,
+        "n": 130,
+        "s": 120
+      },
+      {
+        "alt": 2500,
+        "n": 160,
+        "s": 150
+      }
+    ]
+  },
+  "new_snow": {
+    "altitude": 1800,
+    "days": [
+      {
+        "date": "2026-12-10T00:00:00",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "date": "2026-12-11T00:00:00",
+        "min": 25,
+        "max": 30
+      },
+      {
+        "date": "2026-12-12T00:00:00",
+        "min": 2,
+        "max": 3
+      },
+      {
+        "date": "2026-12-13T00:00:00",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "date": "2026-12-14T00:00:00",
+        "min": 3,
+        "max": 5
+      },
+      {
+        "date": "2026-12-15T00:00:00",
+        "min": 0,
+        "max": 0
+      }
+    ]
+  },
+  "weather": {
+    "alt1": 2000,
+    "alt2": 4000,
+    "steps": [
+      {
+        "date": "2026-12-14T06:00:00",
+        "ff1": 25,
+        "dd1": "NO",
+        "ff2": 80,
+        "dd2": "N",
+        "iso0": 1900,
+        "pn": -1,
+        "wx": 3,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-14T12:00:00",
+        "ff1": 30,
+        "dd1": "N",
+        "ff2": 80,
+        "dd2": "N",
+        "iso0": 2000,
+        "pn": -1,
+        "wx": 1,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-14T18:00:00",
+        "ff1": 30,
+        "dd1": "N",
+        "ff2": 80,
+        "dd2": "N",
+        "iso0": 2200,
+        "pn": -1,
+        "wx": 2,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-15T00:00:00",
+        "ff1": 40,
+        "dd1": "NE",
+        "ff2": 60,
+        "dd2": "NE",
+        "iso0": 2900,
+        "pn": -1,
+        "wx": 2,
+        "mer": -1
+      }
+    ]
+  },
+  "sv": {
+    "risk_comment": "Över 2100m faregrad 3 (betydande), nedre faregrad 2 (måttlig).",
+    "resume": "naturligt utlösta laviner: Vissa avgångar av skylten med transport under arbete.\nSkidåkarutlösta laviner: vindflak under träning.",
+    "naturel": "Vissa avgångar med transport pågår.",
+    "accidentel": "vindflak under träning.",
+    "trend_j2": "Betydande temperaturökning. Ökad risk för spontana avfärder.",
+    "titre": "Nya vindflak i nyssnö.",
+    "stabilite": "Nya vindflak i nyssnö.\n\nmänniskoutlösta laviner:\n* vindflak bildas i nysnö över 2200 m. Fler, tjockare och ibland långt från åsarna ju högre upp i höjd, och bildas med nordvästlig och nordostlig vind. Dessa plattor är ännu känsligare på V/N/Ö-sluttningar på grund av förekomsten av ihållande svagt lager. Storlek 1 till 2 (liten till medel). Några få vindflak är också möjliga mellan 1900 och 2200 m; de blir färre och mindre stora.\nObserverbart: färskt snödjup, ansamlingsområden, sprickor under skidorna...\n* Cirka 3000/3500 m: lokaliserad förekomst av en nedgrävd ihållande svagt lager, särskilt i backar som var isbelagda i oktober. Att en tjock skiva utlöses är osannolikt på skidor, men inte omöjligt under en lavin i kedjereaktion. Storlek 3 (stor).\n\nnaturligt utlösta laviner:\n* Vissa avgångar från vindflak, över 2200 m, på grund av snötransport med vinden. Storlek 1, ibland 2. Dessa avgångar är vanligare ju högre höjder du klättrar där snötransporten är större.\n* Sällsynta avvikelser vid våt snö, under 1900 m. Storlek 1, sällan 2. Dessa avvikelser är vanligare under dagen, när fuktningen ökar i snötäcket.",
+    "qualite": "Snötäckning:\nFör säsongen är snötäcket hyfsat under 2000 m och bra över 2000 m.\nDu kan åka skidor över 1300 m. Det finns fortfarande några småstenar som inte är eller knappt täckta av snö. Betydligt mindre snö i skogen. I höga berg är glaciärerna ännu inte helt asfalterade.\n\nSnökvalitet på måndag:\n* Under 1800/1900 m: 10/15 cm skorpat nysnö på morgonen som sedan blir fuktig under timmarna. Den vilar på en mark med hård snö frusen ner till cirka 1500 m, utan underskikt under 1300/1500 m.\n* Över 1900 m: 25/30 cm nyskutt, fortfarande lätt i dalarna och skyddade sektorer, formad av vinden på exponerade områden och vid uppstigning i höjd. Den vilar på en tät sydsluttning och gammalt pulver i nordsluttningar.\n* Över 2800/3000 m: 25/30 cm mycket blåsig nyss. Många snöansamlingar bildas under starka nord/nordostliga vindar.",
+    "meteo": "Ganska vacker på morgonen, med molniga passager på eftermiddagen. Temperaturer 2000 m: -4/3°C, 4000 m: -10/-5°C."
+  },
+  "fetched": "2026-12-13T15:10:59+00:00",
+  "images": {
+    "montagne-risques": "img/risk.png",
+    "graphe-neige-fraiche": "img/nederbord.png"
+  },
+  "pdf": "bulletin-original.pdf"
+}
