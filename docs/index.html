@@ -103,7 +103,7 @@
       <svg class="rose" id="rose" viewBox="-60 -60 120 120" aria-label="Utsatta sluttningar"></svg>
       <div class="risktext" id="risktext"></div>
     </div>
-    <div class="legend">Faregrad: 5 mycket stor – 4 stor – 3 betydande – 2 måttlig – 1 liten · Svart: de farligaste sluttningarna</div>
+    <div class="legend">Lavinfara: 5 mycket stor – 4 stor – 3 betydande – 2 måttlig – 1 liten · Svart: de farligaste sluttningarna</div>
 
     <div class="band"><span>Snötäckets stabilitet</span></div>
     <div class="sat" id="sat"></div>
@@ -260,7 +260,7 @@ function render(b) {
   $("headline").textContent = T(b, "titre");
   pict($("pict"), r.max);
   $("mtn").innerHTML = (b.images && b.images["montagne-risques"])
-    ? `<img class="mountain" src="${b.images["montagne-risques"]}?v=${encodeURIComponent(b.fetched || "")}" alt="Faregrad per höjd">`
+    ? `<img class="mountain" src="${b.images["montagne-risques"]}?v=${encodeURIComponent(b.fetched || "")}" alt="Lavinfara per höjd">`
     : mountainFallback(r);
   $("rose").innerHTML = rose(b.slopes || {});
 
@@ -291,7 +291,7 @@ function render(b) {
 
   $("trendTitle").textContent = r.date_j2 ? `Tendens ${d(r.date_j2, {weekday:"long", day:"numeric", month:"long"})}` : "Tendens";
   $("trend").innerHTML = `<div class="pict" id="pict2" style="margin:6px auto 0"><div class="d"><span></span></div></div>
-    <div class="lvl">${r.max_j2 ? `Faregrad ${r.max_j2} – ${NAME[r.max_j2]}` : ""}</div>${fmt(T(b, "trend_j2"), b.fr?.trend_j2)}`;
+    <div class="lvl">${r.max_j2 ? `Lavinfara ${r.max_j2} – ${NAME[r.max_j2]}` : ""}</div>${fmt(T(b, "trend_j2"), b.fr?.trend_j2)}`;
   pict($("pict2"), r.max_j2);
 
   const fr = b.fr || {};
