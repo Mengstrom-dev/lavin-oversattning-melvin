@@ -1,46 +1,46 @@
 {
   "massif": "Mont-Blanc",
-  "date_bulletin": "2026-12-15T15:00:00",
-  "date_validite": "2026-12-16T18:00:00",
+  "date_bulletin": "2026-12-16T16:00:00",
+  "date_validite": "2026-12-17T18:00:00",
   "amendement": false,
   "risk": {
     "r1": 2,
-    "loc1": "<2000",
+    "loc1": "<3000",
     "r2": 3,
-    "loc2": ">2000",
-    "altitude": 2000,
+    "loc2": ">3000",
+    "altitude": 3000,
     "max": 3,
     "max_j2": 3,
-    "date_j2": "2026-12-17T00:00:00",
+    "date_j2": "2026-12-18T00:00:00",
     "label_j2": "Indice de risque marqué"
   },
   "slopes": {
-    "N": false,
-    "NE": false,
-    "E": false,
+    "N": true,
+    "NE": true,
+    "E": true,
     "SE": true,
     "S": true,
     "SW": true,
-    "W": false,
-    "NW": false
+    "W": true,
+    "NW": true
   },
   "fr": {
-    "risk_comment": "Au-dessus de 2000m indice de risque marqué, plus bas indice limité.",
-    "resume": "Départs spontanés : Nombreux départs possibles en neige humide dans les versants ensoleillés, et même en altitude.\nDéclenchements skieurs : Dans les versants froids, nouvelles plaques à vent.",
-    "naturel": "Nombreux départs possibles en neige humide dans les versants ensoleillés, et même en altitude.",
-    "accidentel": "Dans les versants froids, nouvelles plaques à vent.",
-    "trend_j2": "Le risque en neige humide décroit fortement avec une baisse de l'isotherme-0°C. Le vent souffle toujours et des plaques à vent sont présentes dans les ubacs, et en haute-montagne.",
+    "risk_comment": "Au-dessus de 3000m indice de risque marqué, plus bas indice limité.",
+    "resume": "Départs spontanés : Avalanche de glissement en toute orientation\nDéclenchements skieurs : Formation de petites plaques à vent",
+    "naturel": "Avalanche de glissement en toute orientation",
+    "accidentel": "Formation de petites plaques à vent",
+    "trend_j2": "Le vent se poursuit et continue de former de nouvelles plaques en altitude.",
     "titre": "Manteau neigeux humide en adret en altitude.",
-    "stabilite": "Manteau neigeux humide en adret en altitude.\n\nDéparts spontanés :\nDans les adrets sous 2700m, des avalanches de neige humide sont attendues. Ces avalanches sont surprenantes au vu de la saison, mais l'humidification du manteau neigeux se fait même en altitude. Ces départs sont attendus près des rochers, mais également au milieu des pentes. Taille 1 et 2 (petite et moyenne). Si la topographie le permet (grande face/grand couloir), une avalanche de taille 3 est possible.\n\nDéclenchements provoqués :\n* Des plaques à vent se forment sous le vent de SW. Ces instabilités ventées se retrouvent principalement au-dessus de 2000m dans les ubacs. Plus on monte en altitude, plus ces instabilités sont nombreuses, et au-delà de 2700m, on peut les retrouver en toutes orientations, et parfois loin des crêtes. Taille 1 à 2 (petite à moyenne). Observables : Zones d'accumulations, fissures sous les skis, etc...\n* Dans les adrets sous 2700m, un skieur peut déclencher une petite avalanche sous ses skis. Le risque suit l'ensoleillement.\n* ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie. Cette dernière est difficilement sollicitable par un skieur, mais pourrait, dans le cas d'une avalanche en cascade, engendré une avalanche plus importante.\n\nAutres :\nDes fissures de reptations peuvent encore s'ouvrir, et ainsi des avalanches de glissement (= plaques de fond) sont possibles sous 2300m, en toutes orientations, et à toute heure du jour et de la nuit. Taille 2 principalement.",
-    "qualite": "Enneigement :\nL'enneigement est normal pour la saison, voire excédentaire au-delà de 2100m. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Attention, en haute-montagne, les glaciers ne sont pas encore entièrement bouchés.\n\nQualité de la neige :\n* En dessous de 1800m, la neige est humide et regelé en toutes orientations. Cette neige s'humidifie très rapidement au soleil.\n* En adrets sous 2700m, la neige s'humidifie malgré la saison bien hivernale.\n* Dans les ubacs au-delà de 1800m, la neige est restée froide, malgré un peu de travail par le vent près des crêtes et dans les zones d'accumulations.\n* En haute-montagne, la neige est cartonnée par le vent.",
-    "meteo": "Grand soleil en montagne, avec une ambiance douce, voire même chaude dans les adrets."
+    "stabilite": "Manteau neigeux humide en adret en altitude.\n\nDéclenchements provoqués :\n* Des plaques à vent se forment sous le vent de sud-ouest. Ces instabilités ventées se retrouvent principalement au-dessus de 2000m dans les ubacs. Plus on monte en altitude, plus ces instabilités sont nombreuses, et au-delà de 2700m, on peut les retrouver en toutes orientations, et parfois loin des crêtes. Taille 1 à 2 (petite à moyenne). Observables : Zones d'accumulations, fissures sous les skis, etc...\n* ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie. Cette dernière est difficilement sollicitable par un skieur, mais pourrait, dans le cas d'une avalanche en cascade, engendré une grande avalanche (taille 3).\n* Dans les adrets sous 2700m, un skieur peut déclencher une petite avalanche sous ses skis. Le risque suit l'ensoleillement, même le vent limite le réchauffement.\n\nDéparts spontanés :\n* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses et herbeuses) et elles sont plus épaisses en nord. Ces plaques peuvent partir à toute heure du jour et de la nuit. Taille moyenne (taille 2) et rare grande (taille 3).",
+    "qualite": "Enneigement :\nL'enneigement est normal pour la saison, voire excédentaire au-delà de 2100m. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Attention, en haute-montagne, les glaciers ne sont pas encore entièrement bouchés.\n\nQualité de la neige ce jeudi :\n* En dessous de 1800 m, la neige est humide et regelé en toutes orientations. Cette neige s'humidifie très rapidement au soleil.\n* En adrets sous 2700 m, la neige s'humidifie malgré la saison bien hivernale.\n* Dans les ubacs au-delà de 1800 m, la neige est restée froide, malgré un peu de travail par le vent près des crêtes et dans les zones d'accumulations.\n* En haute-montagne, la neige est cartonnée par le vent.",
+    "meteo": "Journée lumineuse avec un voile en altitude. Nuage plus épais en soirée et nuit suivante. 4°C à 2000 m"
   },
   "sat": [
-    "4",
-    "2"
+    "2",
+    "5"
   ],
   "snow": {
-    "date": "2026-12-15T00:00:00",
+    "date": "2026-12-16T00:00:00",
     "limite_nord": 1200,
     "limite_sud": 1200,
     "levels": [
@@ -65,11 +65,6 @@
     "altitude": 1800,
     "days": [
       {
-        "date": "2026-12-12T00:00:00",
-        "min": 2,
-        "max": 3
-      },
-      {
         "date": "2026-12-13T00:00:00",
         "min": 0,
         "max": 0
@@ -93,6 +88,11 @@
         "date": "2026-12-17T00:00:00",
         "min": 0,
         "max": 0
+      },
+      {
+        "date": "2026-12-18T00:00:00",
+        "min": 0,
+        "max": 0
       }
     ]
   },
@@ -101,63 +101,63 @@
     "alt2": 4000,
     "steps": [
       {
-        "date": "2026-12-16T06:00:00",
-        "ff1": 20,
-        "dd1": "SO",
-        "ff2": 35,
-        "dd2": "SO",
-        "iso0": 3300,
-        "pn": -1,
-        "wx": 1,
-        "mer": -1
-      },
-      {
-        "date": "2026-12-16T12:00:00",
-        "ff1": 25,
+        "date": "2026-12-17T06:00:00",
+        "ff1": 15,
         "dd1": "S",
-        "ff2": 45,
-        "dd2": "SO",
-        "iso0": 3200,
-        "pn": -1,
-        "wx": 0,
-        "mer": -1
-      },
-      {
-        "date": "2026-12-16T18:00:00",
-        "ff1": 30,
-        "dd1": "SO",
-        "ff2": 50,
-        "dd2": "SO",
-        "iso0": 3200,
-        "pn": -1,
-        "wx": 6,
-        "mer": -1
-      },
-      {
-        "date": "2026-12-17T00:00:00",
-        "ff1": 40,
-        "dd1": "SO",
-        "ff2": 60,
-        "dd2": "SO",
+        "ff2": 40,
+        "dd2": "S",
         "iso0": 3000,
         "pn": -1,
         "wx": 6,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-17T12:00:00",
+        "ff1": 15,
+        "dd1": "SE",
+        "ff2": 40,
+        "dd2": "SE",
+        "iso0": 2800,
+        "pn": -1,
+        "wx": 6,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-17T18:00:00",
+        "ff1": 25,
+        "dd1": "SE",
+        "ff2": 45,
+        "dd2": "SE",
+        "iso0": 2500,
+        "pn": -1,
+        "wx": 6,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-18T00:00:00",
+        "ff1": 35,
+        "dd1": "E",
+        "ff2": 60,
+        "dd2": "SE",
+        "iso0": 2500,
+        "pn": -1,
+        "wx": 4,
         "mer": -1
       }
     ]
   },
   "sv": {
-    "risk_comment": "Över 2000 m lavinfara 3 (betydande), nedre lavinfara 2 (måttlig).",
-    "resume": "naturligt utlösta laviner: Många möjliga utlösningar i våt snö i soliga sluttningar och till och med på högre höjder.\nskidåkarutlösta laviner: I de kalla sluttningarna, nya vindflak.",
-    "naturel": "Många utlösningar möjliga i våt snö i soliga sluttningar och till och med på högre höjder.",
-    "accidentel": "I kalla slutningar, nya vindflak.",
-    "trend_j2": "Risken i våt snö minskar kraftigt med en minskning av 0°C-isotermen. Vinden blåser fortfarande och vindflak finns i nordsluttningar och i höga berg.",
+    "risk_comment": "Över 3000 m lavinfara 3 (betydande), nedre lavinfara 2 (måttlig).",
+    "resume": "naturligt utlösta laviner: glidlavin i all orientering\nSkidåkarutlösta laviner: Träning av små vindflak",
+    "naturel": "Glidlavin i vilken riktning som helst",
+    "accidentel": "Utbildning av små vindflak",
+    "trend_j2": "Vinden fortsätter och fortsätter att bilda nya fläckar på hög höjd.",
     "titre": "Snötäcke fuktigt på sydsluttning höjd.",
-    "stabilite": "snötäcke fuktig sydsluttning på hög nivå.\n\nnaturligt utlösta laviner:\nI sydsluttningar under 2700 m förväntas laviner av våt snö. Dessa laviner är överraskande med tanke på årstiden, men att snötäcket blir blötare även på hög höjd. Dessa utlösningar förväntas nära bergarter, men också mitt i sluttningar. Storlekarna 1 och 2 (små och medeltunga). Om topografin tillåter det (stor vägg/stor korridor) är en lavin i storlek 3 möjlig.\n\nmänniskoutlösta laviner:\n* vindflöck bildas under sydvästlig vind. Dessa vindpåverkade instabiliteter återfinns främst över 2000 m i nordsluttningar. Ju högre du går, desto fler är dessa instabiliteter, och bortom 2700 m kan du hitta dem i alla riktningar, ibland långt från krön. Storlek 1 till 2 (liten till medel). tecken att hålla utkik efter: ansamlingsområden, sprickor under skidorna, etc...\n* Vid sydsluttningar under 2700 m kan en skidåkare utlösa en liten lavin under skidorna. Risken följer solljuset.\n* VARNING: I höjdrelaterade nordsluttningar (över 2500 m) begravs ett ihållande svagt lager. Detta är svårt för en skidåkare att använda, men vid en lavin i kedjereaktion kan det orsaka en större lavin.\n\nAndra:\nKrypande sprickor kan fortfarande öppnas, och därför är glidlaviner (= fläck djup) möjliga under 2300 m, i alla riktningar och när som helst på dygnet. Främst storlek 2.",
-    "qualite": "Snötäckning:\nSnötäcke är normalt för säsongen, till och med över 2100 meter. Du kan ta på dig skidor från 1300/1400 meter beroende på området. Från 1800 meter hittar du underlaget. Var försiktig, i höga berg är glaciärerna ännu inte helt igensnöade.\n\nSnökvalitet:\n* Under 1800 m är snön blöt och fryser i alla riktningar. Denna snö fuktas mycket snabbt i solen.\n* I sydsluttningar under 2700 m blir snön blöt trots den mycket vinterliga säsongen.\n* I nordsluttningar över 1800 m förblev snön kall, trots viss vindkraft nära krönerna och i ansamlingsområden.\n* I höga berg blås snön av vinden.",
-    "meteo": "Stark sol i bergen, med en mild, till och med varm atmosfär i sydsluttningar."
+    "stabilite": "Snötäcke fuktigt på sydsluttning höjd.\n\nmänniskoutlösta laviner:\n* vindflöck bildas under sydvästlig vind. Dessa vindpåverkade instabiliteter återfinns främst över 2000 m i nordsluttningar. Ju högre du klättrar, desto fler är dessa instabiliteter, och bortom 2700 m kan du hitta dem i alla riktningar, ibland långt från krön. Storlek 1 till 2 (liten till medel). tecken att hålla utkik efter: ansamlingsområden, sprickor under skidorna, etc...\n* VARNING: I höjdrelaterade nordsluttningar (över 2500 m) begravs en ihållande svagt lager. Detta är svårt för en skidåkare att använda, men vid en lavin i kedjereaktion kan det orsaka en stor lavin (storlek 3).\n* I sydsluttningar under 2700 m kan en skidåkare utlösa en liten lavin under sina skidor. Risken följer solljuset, även vinden begränsar uppvärmningen.\n\nnaturligt utlösta laviner:\n* glidlaviner är fortfarande möjliga i alla riktningar (på släta och gräsbevuxna sluttningar) och är tjockare i norr. Dessa flak kan tas när som helst på dygnet och natten. Medelstor (storlek 2) och stor sällsynt (storlek 3).",
+    "qualite": "Snötäckning:\nSnötäcke är normalt för säsongen, till och med för mycket över 2100 m. Du kan ta på dig skidor från 1300/1400 m beroende på området. Från 1800 m hittar du underlagen. Var försiktig, i höga berg är glaciärerna ännu inte helt igensnöade.\n\nSnökvalitet nu på torsdag:\n* Under 1800 m är snön våt och frusen i alla riktningar. Den här snön blir blöt väldigt snabbt i solen.\n* I sydsluttningar under 2700 m blir snön fuktig trots den mycket vinterliga säsongen.\n* I nordsluttningar över 1800 m förblev snön kall, trots viss vindkraft nära krönerna och i ansamlingsområdena.\n* I höga berg blås snön av vinden.",
+    "meteo": "Ljus dag med slöja på höjden. Tjockare moln på kvällen och följande natt. 4°C vid 2000 m"
   },
-  "fetched": "2026-12-15T17:02:22+00:00",
+  "fetched": "2026-12-16T16:12:49+00:00",
   "images": {
     "montagne-risques": "img/risk.png",
     "graphe-neige-fraiche": "img/nederbord.png"
