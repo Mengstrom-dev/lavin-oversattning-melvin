@@ -14,7 +14,13 @@
   * { box-sizing:border-box; }
   body { margin:0; background:#e6e9ee; color:var(--ink); font:14px/1.45 "Segoe UI", Arial, Helvetica, sans-serif; }
   .page { max-width:860px; margin:0 auto; background:#fff; padding:0 10px 10px; min-height:100vh; }
-  .note { background:#fff4d6; border:1px solid #f0d58a; padding:6px 10px; font-size:12.5px; margin:0 -10px; }
+  .topbar { display:flex; align-items:center; gap:10px; background:#fff4d6; border:1px solid #f0d58a; padding:6px 10px; margin:0 -10px; }
+  .note { flex:1; font-size:12.5px; }
+  .lang { display:flex; gap:6px; flex:none; }
+  .lang button { border:2px solid transparent; border-radius:4px; padding:0; background:none; cursor:pointer; line-height:0; opacity:.55; }
+  .lang button.on { border-color:var(--blue); opacity:1; }
+  .lang button:hover { opacity:1; }
+  .lang svg { width:28px; height:18px; display:block; border-radius:2px; }
   .note a, footer a { color:#0b4f8a; }
 
   .head { text-align:center; padding:12px 6px 8px; }
@@ -74,6 +80,7 @@
   summary { color:#0b4f8a; cursor:pointer; }
   .fr { color:var(--muted); font-style:italic; white-space:pre-line; }
 
+  footer .disclaimer { font-size:12px; color:#333; background:#f4f6f9; border-left:3px solid var(--blue); padding:6px 10px; margin:0 0 8px; }
   footer { font-size:11px; color:var(--muted); border-top:1px solid var(--line); margin-top:14px; padding-top:6px; }
   .msg { padding:30px 10px; text-align:center; }
   .hidden { display:none !important; }
@@ -81,91 +88,206 @@
 </head>
 <body>
 <div class="page">
-  <div class="note"><b>Inofficiell maskinöversättning.</b> Kontrollera alltid
-    <a id="orig" href="https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche" target="_blank" rel="noopener">originalbulletinen från Météo-France</a>.</div>
+  <div class="topbar">
+    <div class="note"><b data-t="noteB"></b> <span data-t="noteA"></span>
+      <a id="orig" href="https://meteofrance.com/meteo-montagne/alpes-du-nord/risques-avalanche" target="_blank" rel="noopener" data-t="noteLink"></a><span data-t="noteC"></span></div>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" title="Svenska" aria-label="Svenska">
+        <svg viewBox="0 0 16 10"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/></svg>
+      </button>
+      <button type="button" data-lang="en" title="English" aria-label="English">
+        <svg viewBox="0 0 60 30"><clipPath id="uk"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>
+      </button>
+    </div>
+  </div>
 
   <div class="head">
-    <h1>Lavinbulletin – bedömning av lavinfaran</h1>
-    <div class="sub">(gäller utanför markerade och öppna pister)</div>
-    <div class="massif">MASSIV: Mont-Blanc</div>
+    <h1 data-t="title"></h1>
+    <div class="sub" data-t="sub"></div>
+    <div class="massif" data-t="massif"></div>
     <div class="date" id="written"></div>
   </div>
 
-  <div id="msg" class="msg">Laddar bulletinen …</div>
+  <div id="msg" class="msg"></div>
 
   <div id="content" class="hidden">
-    <div class="band"><span>Bedömning av lavinfaran för:</span><span class="mid" id="forDay"></span></div>
+    <div class="band"><span data-t="assessFor"></span><span class="mid" id="forDay"></span></div>
     <div class="avis hidden" id="avis"></div>
     <div class="headline" id="headline"></div>
     <div class="riskrow">
       <div class="pict" id="pict"><div class="d"><span></span></div></div>
       <div id="mtn"></div>
-      <svg class="rose" id="rose" viewBox="-60 -60 120 120" aria-label="Utsatta sluttningar"></svg>
+      <svg class="rose" id="rose" viewBox="-60 -60 120 120"></svg>
       <div class="risktext" id="risktext"></div>
     </div>
-    <div class="legend">Lavinfara: 5 mycket stor – 4 stor – 3 betydande – 2 måttlig – 1 liten · Svart: de farligaste sluttningarna</div>
+    <div class="legend" data-t="legend"></div>
 
-    <div class="band"><span>Snötäckets stabilitet</span></div>
+    <div class="band"><span data-t="stability"></span></div>
     <div class="sat" id="sat"></div>
     <div class="txt" id="stab"></div>
 
     <div class="grid2">
       <div>
-        <div class="band"><span>Snökvalitet</span></div>
+        <div class="band"><span data-t="quality"></span></div>
         <div class="txt" id="qual"></div>
       </div>
       <div>
-        <div class="band"><span id="wxTitle">Väderöversikt</span></div>
+        <div class="band"><span id="wxTitle"></span></div>
         <div id="wx"></div>
       </div>
     </div>
 
     <div class="grid3">
       <div class="snow">
-        <div class="band"><span>Snödjup utanför pist</span></div>
+        <div class="band"><span data-t="snowDepth"></span></div>
         <div id="snow"></div>
       </div>
       <div class="precip">
-        <div class="band"><span id="precipTitle">Nederbörd</span></div>
+        <div class="band"><span id="precipTitle"></span></div>
         <div id="precip"></div>
       </div>
       <div>
-        <div class="band"><span id="trendTitle" style="flex:1;text-align:center">Tendens</span></div>
+        <div class="band"><span id="trendTitle" style="flex:1;text-align:center"></span></div>
         <div class="trend" id="trend"></div>
       </div>
     </div>
 
-    <details id="frAll"><summary>Visa franska originaltexterna</summary><div class="fr" id="frText"></div></details>
+    <details id="frAll"><summary data-t="showFr"></summary><div class="fr" id="frText"></div></details>
   </div>
 
   <footer>
-    Källa: Météo-France, <i>Bulletin d'estimation du risque d'avalanche</i>, öppna data under
-    <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" target="_blank" rel="noopener">Licence Ouverte 2.0</a>.
-    Automatiskt översatt till svenska. Sidan har ingen koppling till Météo-France.<br><span id="status"></span>
+    <p class="disclaimer" data-t="disclaimer"></p>
+    <span data-t="footer"></span><br><span id="status"></span>
   </footer>
 </div>
 
 <script>
-const NAME = {1:"liten",2:"måttlig",3:"betydande",4:"stor",5:"mycket stor"};
-// Typiska lavinproblem (SAT-koder 1–6). Kontrollera mot original-PDF:en vid första riktiga körningen.
-const SAT = {1:"nysnö", 2:"vindtransporterad snö", 3:"ihållande svaga lager", 4:"våt snö", 5:"glidsnö", 6:"gynnsam situation"};
-const WX = {0:["☀️","klart"],1:["🌤️","lätt molnigt"],2:["⛅","molnigt"],3:["🌥️","mycket molnigt"],4:["☁️","mulet"],
-  6:["🌤️","slöjmoln"],7:["🌫️","molnhav"],32:["🌫️","dimma"],38:["🌫️","underkyld dimma"],51:["🌦️","lätt regn"],53:["🌧️","kraftigt regn"],
-  58:["🌨️","snöblandat regn"],59:["🌧️","underkylt regn"],61:["🌨️","lätt snöfall"],63:["❄️","kraftigt snöfall"],70:["🌦️","skurar"],
-  71:["🌦️","spridda skurar"],77:["🌨️","byar av snöblandat regn"],80:["🌨️","snöbyar"],85:["🌨️","hagelbyar"],90:["⛈️","åska"],99:["⛈️","kraftig åska"]};
+// ---------------------------------------------------------------- texter på båda språken
+const STR = {
+  sv: {
+    locale: "sv-SE",
+    noteB: "Inofficiell maskinöversättning – endast för information.", noteA: "Den kan innehålla fel. Kontrollera alltid",
+    noteLink: "originalbulletinen från Météo-France", noteC: " innan du ger dig ut i lavinterräng.",
+    disclaimer: "<b>Ansvarsfriskrivning.</b> Den här sidan är en inofficiell, automatisk översättning av Météo-Frances lavinbulletin och är endast avsedd som information. Översättningen kan innehålla fel eller sakna viktiga detaljer, och sidan kan visa en äldre bulletin om uppdateringen har misslyckats. Den ersätter inte originalbulletinen, lokal information eller ditt eget omdöme i terrängen. Färd i lavinterräng sker helt på egen risk, och vi tar inget ansvar för beslut som fattas utifrån innehållet på sidan.",
+    title: "Lavinbulletin – bedömning av lavinfaran", sub: "(gäller utanför markerade och öppna pister)",
+    massif: "MASSIV: Mont-Blanc",
+    written: (dd, hh) => `Skriven ${dd} kl. ${hh}`, amended: " (ändrad)",
+    loading: "Laddar bulletinen …",
+    assessFor: "Bedömning av lavinfaran för:",
+    legend: "Lavinfara: 5 mycket stor – 4 stor – 3 betydande – 2 måttlig – 1 liten · Svart: de farligaste sluttningarna",
+    stability: "Snötäckets stabilitet", quality: "Snökvalitet",
+    wxTitle: dd => `Väderöversikt för ${dd}`, snowDepth: "Snödjup utanför pist",
+    precipTitle: a => `Nederbörd på ${a} m`, trendTitle: dd => `Tendens ${dd}`, trend: "Tendens",
+    showFr: "Visa franska originaltexterna",
+    footer: "Källa: Météo-France, <i>Bulletin d'estimation du risque d'avalanche</i>, öppna data under <a href=\"https://www.etalab.gouv.fr/licence-ouverte-open-licence/\" target=\"_blank\" rel=\"noopener\">Licence Ouverte 2.0</a>. Automatiskt översatt. Sidan har ingen koppling till Météo-France.",
+    natural: "Naturligt utlösta laviner:", human: "Människoutlösta laviner:",
+    satLabel: "Typiskt lavinproblem:", typ: "typ",
+    level: (n, name) => `Lavinfara ${n} – ${name}`,
+    NAME: {1:"liten",2:"måttlig",3:"betydande",4:"stor",5:"mycket stor"},
+    SAT: {1:"nysnö", 2:"vindtransporterad snö", 3:"ihållande svaga lager", 4:"våt snö", 5:"glidsnö", 6:"gynnsam situation"},
+    slots: {0:"natt", 6:"morgon", 12:"eftermiddag", 18:"kväll"},
+    WX: {0:"klart",1:"lätt molnigt",2:"molnigt",3:"mycket molnigt",4:"mulet",6:"slöjmoln",7:"molnhav",32:"dimma",38:"underkyld dimma",
+         51:"lätt regn",53:"kraftigt regn",58:"snöblandat regn",59:"underkylt regn",61:"lätt snöfall",63:"kraftigt snöfall",70:"skurar",
+         71:"spridda skurar",77:"byar av snöblandat regn",80:"snöbyar",85:"hagelbyar",90:"åska",99:"kraftig åska"},
+    rainSnow: "Regn/snögräns", iso0: "0°-gräns", seaClouds: "Molnhav", wind: "Vind", arrows: "Pilarna visar vart vinden blåser.",
+    north: "NORDSIDOR", south: "SYDSIDOR",
+    cont: (n, s) => `Sammanhängande snötäcke från: N ${n} m · S ${s} m`,
+    precipImgCap: "Mängd per 24 h. Ljusgrön = nysnö min, mörkgrön = nysnö max, blå = regn (mm).",
+    precipBarCap: "Nysnö per 24 h (cm). Ljusgrön = min, mörkgrön = max.",
+    below: "under", above: "över",
+    expired: "<b>Obs! Den här bulletinen har gått ut.</b> Säsongen kan vara slut, eller så misslyckades senaste hämtningen.",
+    noData: "Ingen bulletin hämtad ännu. Kör <i>Hämta lavinbulletin</i> under <i>Actions</i> på GitHub.",
+    checked: dd => `Senast kontrollerad ${dd}.`,
+    roseLabel: "Utsatta sluttningar", mtnAlt: "Lavinfara per höjd", precipAlt: "Nederbörd",
+    dirs: {N:"N",NE:"NO",E:"O",SE:"SO",S:"S",SW:"SV",W:"V",NW:"NV"},
+  },
+  en: {
+    locale: "en-GB",
+    noteB: "Unofficial machine translation – for information only.", noteA: "It may contain errors. Always check the",
+    noteLink: "original bulletin from Météo-France", noteC: " before heading into avalanche terrain.",
+    disclaimer: "<b>Disclaimer.</b> This page is an unofficial, automatic translation of the Météo-France avalanche bulletin and is provided for information only. The translation may contain errors or miss important details, and the page may show an older bulletin if the update has failed. It does not replace the original bulletin, local information or your own judgement in the terrain. Travelling in avalanche terrain is entirely at your own risk, and we accept no responsibility for decisions made on the basis of this page.",
+    title: "Avalanche bulletin – avalanche danger assessment", sub: "(valid outside marked and open pistes)",
+    massif: "MASSIF: Mont Blanc",
+    written: (dd, hh) => `Issued ${dd} at ${hh}`, amended: " (amended)",
+    loading: "Loading the bulletin …",
+    assessFor: "Avalanche danger for:",
+    legend: "Danger level: 5 very high – 4 high – 3 considerable – 2 moderate – 1 low · Black: the most dangerous aspects",
+    stability: "Snowpack stability", quality: "Snow quality",
+    wxTitle: dd => `Weather overview for ${dd}`, snowDepth: "Off-piste snow depth",
+    precipTitle: a => `Precipitation at ${a} m`, trendTitle: dd => `Trend for ${dd}`, trend: "Trend",
+    showFr: "Show the original French texts",
+    footer: "Source: Météo-France, <i>Bulletin d'estimation du risque d'avalanche</i>, open data under <a href=\"https://www.etalab.gouv.fr/licence-ouverte-open-licence/\" target=\"_blank\" rel=\"noopener\">Licence Ouverte 2.0</a>. Machine translated. This page is not affiliated with Météo-France.",
+    natural: "Natural avalanches:", human: "Human-triggered avalanches:",
+    satLabel: "Typical avalanche problem:", typ: "type",
+    level: (n, name) => `Danger level ${n} – ${name}`,
+    NAME: {1:"low",2:"moderate",3:"considerable",4:"high",5:"very high"},
+    SAT: {1:"new snow", 2:"wind-drifted snow", 3:"persistent weak layers", 4:"wet snow", 5:"gliding snow", 6:"favourable situation"},
+    slots: {0:"night", 6:"morning", 12:"afternoon", 18:"evening"},
+    WX: {0:"clear",1:"few clouds",2:"partly cloudy",3:"mostly cloudy",4:"overcast",6:"high cloud",7:"sea of clouds",32:"fog",38:"freezing fog",
+         51:"light rain",53:"heavy rain",58:"sleet",59:"freezing rain",61:"light snow",63:"heavy snow",70:"showers",
+         71:"scattered showers",77:"sleet showers",80:"snow showers",85:"hail showers",90:"thunderstorm",99:"severe thunderstorm"},
+    rainSnow: "Rain/snow line", iso0: "Freezing level", seaClouds: "Sea of clouds", wind: "Wind", arrows: "Arrows show where the wind is blowing to.",
+    north: "NORTH ASPECTS", south: "SOUTH ASPECTS",
+    cont: (n, s) => `Continuous snow cover from: N ${n} m · S ${s} m`,
+    precipImgCap: "Amount per 24 h. Light green = new snow min, dark green = new snow max, blue = rain (mm).",
+    precipBarCap: "New snow per 24 h (cm). Light green = min, dark green = max.",
+    below: "below", above: "above",
+    expired: "<b>Note: this bulletin has expired.</b> The season may be over, or the last update failed.",
+    noData: "No bulletin fetched yet. Run <i>Hämta lavinbulletin</i> under <i>Actions</i> on GitHub.",
+    checked: dd => `Last checked ${dd}.`,
+    roseLabel: "Most exposed aspects", mtnAlt: "Danger level by altitude", precipAlt: "Precipitation",
+    dirs: {N:"N",NE:"NE",E:"E",SE:"SE",S:"S",SW:"SW",W:"W",NW:"NW"},
+  },
+};
+// Meddelanden från skriptet (status.json) på engelska
+const STATUS_EN = {
+  "Ny bulletin hämtad och översatt.": "New bulletin fetched and translated.",
+  "Bulletinen är oförändrad sedan förra kontrollen.": "The bulletin is unchanged since the last check.",
+  "Ingen bulletin publicerad just nu (utanför säsong?).": "No bulletin published right now (out of season?).",
+};
+
+const WXI = {0:"☀️",1:"🌤️",2:"⛅",3:"🌥️",4:"☁️",6:"🌤️",7:"🌫️",32:"🌫️",38:"🌫️",51:"🌦️",53:"🌧️",58:"🌨️",59:"🌧️",
+  61:"🌨️",63:"❄️",70:"🌦️",71:"🌦️",77:"🌨️",80:"🌨️",85:"🌨️",90:"⛈️",99:"⛈️"};
 const DEG = {N:0,NE:45,E:90,SE:135,S:180,SW:225,W:270,NW:315};
-const DIRS = ["N","NE","E","SE","S","SW","W","NW"], LBL = {N:"N",NE:"NO",E:"O",SE:"SO",S:"S",SW:"SV",W:"V",NW:"NV"};
+const DIRS = ["N","NE","E","SE","S","SW","W","NW"];
 const COL = n => n ? `var(--r${n})` : "#ddd";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const d = (iso, o) => { if (!iso) return ""; const x = new Date(iso); return isNaN(x) ? iso : x.toLocaleString("sv-SE", o); };
-const T = (b, k) => (b.sv && b.sv[k]) || (b.fr && b.fr[k]) || "";
 
+// ---------------------------------------------------------------- språkval
+let LANG = "sv", B = null, STATUS = null;
+try {
+  const q = new URLSearchParams(location.search).get("lang");
+  LANG = (q && STR[q]) ? q : (localStorage.getItem("lang") || "sv");
+  if (!STR[LANG]) LANG = "sv";
+} catch (e) {}
+const S = () => STR[LANG];
+const d = (iso, o) => { if (!iso) return ""; const x = new Date(iso); return isNaN(x) ? iso : x.toLocaleString(S().locale, o); };
+const T = (b, k) => (b[LANG] && b[LANG][k]) || (b.fr && b.fr[k]) || "";
+
+function setLang(l) {
+  LANG = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  applyStatic();
+  if (B) render(B); else showMsg();
+  showStatus();
+}
+
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  document.title = LANG === "sv" ? "Lavinbulletin Mont-Blanc – svensk översättning" : "Mont Blanc avalanche bulletin – English translation";
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = S()[el.dataset.t]; });
+  document.querySelectorAll(".lang button").forEach(bt => bt.classList.toggle("on", bt.dataset.lang === LANG));
+  $("rose").setAttribute("aria-label", S().roseLabel);
+}
+document.querySelectorAll(".lang button").forEach(bt => bt.addEventListener("click", () => setLang(bt.dataset.lang)));
+
+// ---------------------------------------------------------------- ritning
 function pict(el, n) {
   el.querySelector(".d").style.background = COL(n);
   el.querySelector("span").textContent = n ?? "–";
-  if (n === 5) el.classList.add("r5");
+  el.classList.toggle("r5", n === 5);
 }
 
 function rose(sl) {
@@ -174,14 +296,14 @@ function rose(sl) {
     const a0 = (i*45-22.5-90)*Math.PI/180, a1 = (i*45+22.5-90)*Math.PI/180, R = 40;
     s += `<path d="M0 0L${(R*Math.cos(a0)).toFixed(1)} ${(R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 0 1 ${(R*Math.cos(a1)).toFixed(1)} ${(R*Math.sin(a1)).toFixed(1)}Z" fill="${sl[k] ? "#111" : "#fff"}" stroke="#999"/>`;
     const am = (i*45-90)*Math.PI/180;
-    s += `<text x="${(50*Math.cos(am)).toFixed(1)}" y="${(50*Math.sin(am)+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" font-family="Arial">${LBL[k]}</text>`;
+    s += `<text x="${(50*Math.cos(am)).toFixed(1)}" y="${(50*Math.sin(am)+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" font-family="Arial">${S().dirs[k]}</text>`;
   });
   return s;
 }
 
 // Gör om radbaserad bulletintext till rubriker, punktlistor och stycken.
-function fmt(sv, fr) {
-  const L = (sv || "").split("\n"), F = (fr || "").split("\n");
+function fmt(tr, fr) {
+  const L = (tr || "").split("\n"), F = (fr || "").split("\n");
   let h = "", inList = false;
   L.forEach((line, i) => {
     const t = line.trim();
@@ -195,8 +317,6 @@ function fmt(sv, fr) {
   if (inList) h += "</ul>";
   return h;
 }
-
-const loc = (l, alt) => !l ? "" : l[0] === "<" ? `under ${l.slice(1) || alt} m` : l[0] === ">" ? `över ${l.slice(1) || alt} m` : l;
 
 function mountainFallback(r) {
   const two = r.r2 && r.r2 !== r.r1;
@@ -217,9 +337,9 @@ function snowSvg(s) {
   return `<svg viewBox="0 0 240 170" font-family="Arial"><rect width="240" height="170" fill="#5b8fd6"/>
     <path d="M45 150 L92 92 L120 22 L148 92 L195 150 Z" fill="#fff"/><path d="M0 150 L240 150 L240 170 L0 170 Z" fill="#9b8466"/>
     <text x="6" y="14" font-size="10" fill="#fff">${esc(d(s.date, {weekday:"short", day:"numeric", month:"long"}))}</text>
-    <text x="6" y="30" font-size="10" fill="#fff" font-weight="bold">NORDSIDOR</text><text x="234" y="30" font-size="10" fill="#fff" font-weight="bold" text-anchor="end">SYDSIDOR</text>
+    <text x="6" y="30" font-size="10" fill="#fff" font-weight="bold">${S().north}</text><text x="234" y="30" font-size="10" fill="#fff" font-weight="bold" text-anchor="end">${S().south}</text>
     <g fill="#0b2a55">${rows}</g>
-    <text x="120" y="160" font-size="9.5" text-anchor="middle" fill="#fff">Sammanhängande snötäcke från: N ${s.limite_nord ?? "–"} m · S ${s.limite_sud ?? "–"} m</text></svg>`;
+    <text x="120" y="160" font-size="9.5" text-anchor="middle" fill="#fff">${esc(S().cont(s.limite_nord ?? "–", s.limite_sud ?? "–"))}</text></svg>`;
 }
 
 function precipBars(n) {
@@ -237,30 +357,32 @@ function precipBars(n) {
 
 function weather(b) {
   const w = b.weather; if (!w || !w.steps || !w.steps.length) return "<p class='txt'>–</p>";
-  const slot = iso => ({0:"natt", 6:"morgon", 12:"eftermiddag", 18:"kväll"})[new Date(iso).getHours()] || d(iso, {hour:"2-digit", minute:"2-digit"});
+  const slot = iso => S().slots[new Date(iso).getHours()] || d(iso, {hour:"2-digit", minute:"2-digit"});
   const arrow = dd => DEG[dd] == null ? "" : `<span class="arrow" style="transform:rotate(${DEG[dd]}deg)">↓</span>`;
   const st = w.steps;
   let h = `<table class="wx"><tr><th></th>${st.map(s => `<th>${slot(s.date)}</th>`).join("")}</tr>`;
-  h += `<tr class="icon"><td></td>${st.map(s => { const x = WX[s.wx]; return `<td>${x ? x[0] : ""}<small>${x ? x[1] : ""}</small></td>`; }).join("")}</tr>`;
+  h += `<tr class="icon"><td></td>${st.map(s => `<td>${WXI[s.wx] || ""}<small>${S().WX[s.wx] || ""}</small></td>`).join("")}</tr>`;
   if (T(b, "meteo")) h += `<tr class="icon"><td colspan="${st.length + 1}" style="font-size:11.5px;text-align:left;font-weight:normal;white-space:normal">${esc(T(b, "meteo"))}</td></tr>`;
-  h += `<tr><td>Regn/snögräns</td>${st.map(s => `<td>${s.pn > 0 ? s.pn + " m" : ""}</td>`).join("")}</tr>`;
-  h += `<tr><td>0°-gräns</td>${st.map(s => `<td>${s.iso0 ?? ""} m</td>`).join("")}</tr>`;
-  if (st.some(s => s.mer > 0)) h += `<tr><td>Molnhav</td>${st.map(s => `<td>${s.mer > 0 ? s.mer + " m" : ""}</td>`).join("")}</tr>`;
-  h += `<tr><td>Vind ${w.alt1 ?? ""} m</td>${st.map(s => `<td>${arrow(s.dd1)}${s.ff1 ?? ""} km/h</td>`).join("")}</tr>`;
-  h += `<tr><td>Vind ${w.alt2 ?? ""} m</td>${st.map(s => `<td>${arrow(s.dd2)}${s.ff2 ?? ""} km/h</td>`).join("")}</tr></table>`;
-  h += `<p class="cap">Pilarna visar vart vinden blåser.</p>`;
+  h += `<tr><td>${S().rainSnow}</td>${st.map(s => `<td>${s.pn > 0 ? s.pn + " m" : ""}</td>`).join("")}</tr>`;
+  h += `<tr><td>${S().iso0}</td>${st.map(s => `<td>${s.iso0 ?? ""} m</td>`).join("")}</tr>`;
+  if (st.some(s => s.mer > 0)) h += `<tr><td>${S().seaClouds}</td>${st.map(s => `<td>${s.mer > 0 ? s.mer + " m" : ""}</td>`).join("")}</tr>`;
+  h += `<tr><td>${S().wind} ${w.alt1 ?? ""} m</td>${st.map(s => `<td>${arrow(s.dd1)}${s.ff1 ?? ""} km/h</td>`).join("")}</tr>`;
+  h += `<tr><td>${S().wind} ${w.alt2 ?? ""} m</td>${st.map(s => `<td>${arrow(s.dd2)}${s.ff2 ?? ""} km/h</td>`).join("")}</tr></table>`;
+  h += `<p class="cap">${S().arrows}</p>`;
   return h;
 }
 
 function render(b) {
-  const r = b.risk || {};
-  $("written").textContent = `Skriven ${d(b.date_bulletin, {weekday:"long", day:"numeric", month:"long", year:"numeric"})} kl. ${d(b.date_bulletin, {hour:"2-digit"})}${b.amendement ? " (ändrad)" : ""}`;
+  const r = b.risk || {}, L = S();
+  const hh = LANG === "sv" ? d(b.date_bulletin, {hour:"2-digit"}) : d(b.date_bulletin, {hour:"2-digit", minute:"2-digit"});
+  $("written").textContent = L.written(d(b.date_bulletin, {weekday:"long", day:"numeric", month:"long", year:"numeric"}), hh) + (b.amendement ? L.amended : "");
   $("forDay").textContent = d(b.date_validite, {weekday:"long", day:"numeric", month:"long"});
-  if (T(b, "avis")) { $("avis").textContent = T(b, "avis"); $("avis").classList.remove("hidden"); }
+  $("avis").classList.toggle("hidden", !T(b, "avis"));
+  $("avis").textContent = T(b, "avis");
   $("headline").textContent = T(b, "titre");
   pict($("pict"), r.max);
   $("mtn").innerHTML = (b.images && b.images["montagne-risques"])
-    ? `<img class="mountain" src="${b.images["montagne-risques"]}?v=${encodeURIComponent(b.fetched || "")}" alt="Lavinfara per höjd">`
+    ? `<img class="mountain" src="${b.images["montagne-risques"]}?v=${encodeURIComponent(b.fetched || "")}" alt="${L.mtnAlt}">`
     : mountainFallback(r);
   $("rose").innerHTML = rose(b.slopes || {});
 
@@ -268,54 +390,64 @@ function render(b) {
   if (T(b, "risk_comment")) rt += `<p>${esc(T(b, "risk_comment"))}</p>`;
   // Bulletinen har samma info i NATUREL/ACCIDENTEL och i RESUME: visa bara en av dem.
   if (T(b, "naturel") || T(b, "accidentel")) {
-    if (T(b, "naturel")) rt += `<p><b>Naturligt utlösta laviner:</b> ${esc(T(b, "naturel"))}</p>`;
-    if (T(b, "accidentel")) rt += `<p><b>Människoutlösta laviner:</b> ${esc(T(b, "accidentel"))}</p>`;
+    if (T(b, "naturel")) rt += `<p><b>${L.natural}</b> ${esc(T(b, "naturel"))}</p>`;
+    if (T(b, "accidentel")) rt += `<p><b>${L.human}</b> ${esc(T(b, "accidentel"))}</p>`;
   } else if (T(b, "resume")) rt += fmt(T(b, "resume"), b.fr?.resume);
   if (T(b, "slopes_comment")) rt += `<p>${esc(T(b, "slopes_comment"))}</p>`;
   $("risktext").innerHTML = rt;
 
-  const sat = (b.sat || []).map(c => SAT[c] || `typ ${c}`);
-  $("sat").innerHTML = sat.length ? `<b>Typiskt lavinproblem:</b>${sat.map(s => `<span class="tag">${esc(s)}</span>`).join("")}` : "";
+  const sat = (b.sat || []).map(c => L.SAT[c] || `${L.typ} ${c}`);
+  $("sat").innerHTML = sat.length ? `<b>${L.satLabel}</b>${sat.map(s => `<span class="tag">${esc(s)}</span>`).join("")}` : "";
   $("stab").innerHTML = fmt(T(b, "stabilite"), b.fr?.stabilite) || "<p>–</p>";
   $("qual").innerHTML = fmt(T(b, "qualite"), b.fr?.qualite) || "<p>–</p>";
 
-  $("wxTitle").textContent = `Väderöversikt för ${d(b.date_validite, {weekday:"long", day:"numeric", month:"long"})}`;
+  $("wxTitle").textContent = L.wxTitle(d(b.date_validite, {weekday:"long", day:"numeric", month:"long"}));
   $("wx").innerHTML = weather(b);
 
   $("snow").innerHTML = b.snow ? snowSvg(b.snow) : "<p class='txt'>–</p>";
-  const alt = b.new_snow?.altitude;
-  $("precipTitle").textContent = `Nederbörd på ${alt ?? 1800} m`;
+  $("precipTitle").textContent = L.precipTitle(b.new_snow?.altitude ?? 1800);
   $("precip").innerHTML = (b.images && b.images["graphe-neige-fraiche"])
-    ? `<img src="${b.images["graphe-neige-fraiche"]}?v=${encodeURIComponent(b.fetched || "")}" alt="Nederbörd"><div class="cap">Mängd per 24 h. Ljusgrön = nysnö min, mörkgrön = nysnö max, blå = regn (mm).</div>`
-    : (b.new_snow ? precipBars(b.new_snow) + `<div class="cap">Nysnö per 24 h (cm). Ljusgrön = min, mörkgrön = max.</div>` : "<p class='txt'>–</p>");
+    ? `<img src="${b.images["graphe-neige-fraiche"]}?v=${encodeURIComponent(b.fetched || "")}" alt="${L.precipAlt}"><div class="cap">${L.precipImgCap}</div>`
+    : (b.new_snow ? precipBars(b.new_snow) + `<div class="cap">${L.precipBarCap}</div>` : "<p class='txt'>–</p>");
 
-  $("trendTitle").textContent = r.date_j2 ? `Tendens ${d(r.date_j2, {weekday:"long", day:"numeric", month:"long"})}` : "Tendens";
+  $("trendTitle").textContent = r.date_j2 ? L.trendTitle(d(r.date_j2, {weekday:"long", day:"numeric", month:"long"})) : L.trend;
   $("trend").innerHTML = `<div class="pict" id="pict2" style="margin:6px auto 0"><div class="d"><span></span></div></div>
-    <div class="lvl">${r.max_j2 ? `Lavinfara ${r.max_j2} – ${NAME[r.max_j2]}` : ""}</div>${fmt(T(b, "trend_j2"), b.fr?.trend_j2)}`;
+    <div class="lvl">${r.max_j2 ? L.level(r.max_j2, L.NAME[r.max_j2]) : ""}</div>${fmt(T(b, "trend_j2"), b.fr?.trend_j2)}`;
   pict($("pict2"), r.max_j2);
 
   const fr = b.fr || {};
-  if (b.sv && Object.keys(b.sv).length) {
-    $("frText").textContent = ["titre","risk_comment","naturel","accidentel","resume","stabilite","qualite","meteo","trend_j2"]
-      .filter(k => fr[k]).map(k => fr[k]).join("\n\n");
-  } else $("frAll").classList.add("hidden");
+  const translated = b[LANG] && Object.keys(b[LANG]).length;
+  $("frAll").classList.toggle("hidden", !translated);
+  $("frText").textContent = ["titre","risk_comment","naturel","accidentel","resume","stabilite","qualite","meteo","trend_j2"]
+    .filter(k => fr[k]).map(k => fr[k]).join("\n\n");
 
   if (b.pdf) $("orig").href = b.pdf;
-  $("msg").classList.add("hidden"); $("content").classList.remove("hidden");
-  if (b.date_validite && new Date(b.date_validite) < new Date(Date.now() - 6*3600e3)) {
-    $("msg").classList.remove("hidden");
-    $("msg").innerHTML = "<b>Obs! Den här bulletinen har gått ut.</b> Säsongen kan vara slut, eller så misslyckades senaste hämtningen.";
-  }
+  $("content").classList.remove("hidden");
+  const expired = b.date_validite && new Date(b.date_validite) < new Date(Date.now() - 6*3600e3);
+  $("msg").classList.toggle("hidden", !expired);
+  if (expired) $("msg").innerHTML = L.expired;
 }
 
+function showMsg() {
+  $("msg").classList.remove("hidden");
+  $("msg").innerHTML = STATUS && STATUS.message && !STATUS.ok ? esc(STATUS.message)
+    : (STATUS && STATUS.message && !B ? esc(LANG === "en" ? (STATUS_EN[STATUS.message] || STATUS.message) : STATUS.message) : S().noData);
+}
+
+function showStatus() {
+  if (!STATUS) return;
+  const m = LANG === "en" ? (STATUS_EN[STATUS.message] || STATUS.message || "") : (STATUS.message || "");
+  $("status").textContent = `${S().checked(d(STATUS.last_checked, {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}))} ${m}`;
+}
+
+// ---------------------------------------------------------------- start
+applyStatic();
+$("msg").innerHTML = S().loading;
 const get = u => fetch(u + "?t=" + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); });
-let STATUS = null;
-get("data/status.json").then(s => { STATUS = s; $("status").textContent = `Senast kontrollerad ${d(s.last_checked, {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"})}. ${s.message || ""}`; }).catch(() => {})
-.then(() => get("data/latest.json")).then(render).catch(e => {
-  console.error(e);
-  $("msg").innerHTML = (STATUS && STATUS.message) ? esc(STATUS.message)
-    : "Ingen bulletin hämtad ännu. Kör <i>Hämta lavinbulletin</i> under <i>Actions</i> på GitHub.";
-});
+get("data/status.json").then(s => { STATUS = s; showStatus(); }).catch(() => {})
+  .then(() => get("data/latest.json"))
+  .then(b => { B = b; render(b); })
+  .catch(e => { console.error(e); showMsg(); });
 </script>
 </body>
 </html>
