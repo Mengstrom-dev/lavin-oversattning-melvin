@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Hämtar första sidan av Météo-Frances lavinbulletin (BERA/BRA) för Mont-Blanc,
-översätter texterna till svenska och sparar dem i docs/ för GitHub Pages.
+översätter texterna till svenska och engelska och sparar dem i docs/ för GitHub Pages.
+Ordlistor: ordlista.txt (svenska) och glossary_en.txt (engelska).
 
 Miljövariabler (läggs som "secrets" i GitHub):
   METEOFRANCE_APPLICATION_ID  – Application ID från portail-api.meteofrance.fr
@@ -36,109 +37,78 @@ IMG = DOCS / "img"
 IMAGES = {"montagne-risques": "risk.png", "graphe-neige-fraiche": "nederbord.png"}
 
 # ------------------------------------------------------------------
-# Svensk lavinterminologi. Fransk fras -> svensk term som översättningen
-# MÅSTE använda. Längre fraser först. Lägg gärna till fler.
-GLOSSARY = [
-    ("indice de risque très fort", "faregrad 5 (mycket stor)"),
-    ("indice de risque fort", "faregrad 4 (stor)"),
-    ("indice de risque marqué", "faregrad 3 (betydande)"),
-    ("indice de risque limité", "faregrad 2 (måttlig)"),
-    ("indice de risque faible", "faregrad 1 (liten)"),
-    ("indice très fort", "faregrad 5 (mycket stor)"),
-    ("indice fort", "faregrad 4 (stor)"),
-    ("indice marqué", "faregrad 3 (betydande)"),
-    ("indice limité", "faregrad 2 (måttlig)"),
-    ("indice faible", "faregrad 1 (liten)"),
-    ("risque très fort", "mycket stor lavinfara"),
-    ("risque fort", "stor lavinfara"),
-    ("risque marqué", "betydande lavinfara"),
-    ("risque limité", "måttlig lavinfara"),
-    ("risque faible", "liten lavinfara"),
-    ("plaques à vent", "vindflak"),
-    ("plaque à vent", "vindflak"),
-    ("départs spontanés", "naturligt utlösta laviner"),
-    ("déclenchements provoqués", "människoutlösta laviner"),
-    ("déclenchements skieurs", "skidåkarutlösta laviner"),
-    ("surcharge faible", "liten tilläggsbelastning"),
-    ("faible surcharge", "liten tilläggsbelastning"),
-    ("surcharge forte", "stor tilläggsbelastning"),
-    ("forte surcharge", "stor tilläggsbelastning"),
-    ("manteau neigeux", "snötäcke"),
-    ("neige récente ventée", "vindpåverkad nysnö"),
-    ("neige fraîche", "nysnö"),
-    ("neige récente", "nysnö"),
-    ("neige ventée", "vindtransporterad snö"),
-    ("neige humide", "våt snö"),
-    ("neige mouillée", "blöt snö"),
-    ("couches fragiles persistantes", "ihållande svaga lager"),
-    ("couche fragile persistante", "ihållande svagt lager"),
-    ("sous-couches fragiles", "svaga lager"),
-    ("sous-couche fragile", "svagt lager"),
-    ("avalanches de fond", "glidlaviner"),
-    ("avalanche de fond", "glidlavin"),
-    ("avalanches de glissement", "glidlaviner"),
-    ("avalanche de glissement", "glidlavin"),
-    ("zones d'accumulation", "ansamlingsområden"),
-    ("zones d'accumulations", "ansamlingsområden"),
-    ("accumulations", "snöansamlingar"),
-    ("ubacs", "nordsluttningar"), ("ubac", "nordsluttning"),
-    ("adrets", "sydsluttningar"), ("adret", "sydsluttning"),
-    ("en cascade", "i kedjereaktion"),
-    ("coulées", "mindre laviner"),
-    ("purges", "små lössnölaviner"),
-    ("corniches", "snöhäng"),
-    ("isotherme 0°C", "nollgradersgräns"),
-    ("limite pluie-neige", "regn/snögräns"),
-    ("hors-piste", "utanför pist"),
-    ("hors piste", "utanför pist"),
-]
+# Språk som bulletinen översätts till, och ordlistan för varje språk.
+# Ordlistorna är vanliga textfiler: "fransk fras = term", en per rad.
+LANGS = {
+    "sv": {"azure": "sv", "deepl": "SV", "file": "ordlista.txt"},
+    "en": {"azure": "en", "deepl": "EN-GB", "file": "glossary_en.txt"},
+}
 
 
-def _load_ordlista(path: Path) -> list:
-    """Läser ordlista.txt: en rad per term, 'fransk fras = svensk term'. # = kommentar."""
-    out = []
+def _load_glossary(path: Path) -> dict:
+    out = {}
     try:
         for line in path.read_text(encoding="utf-8").splitlines():
             line = line.split("#", 1)[0].strip()
             if "=" in line:
-                fr, sv = (x.strip() for x in line.split("=", 1))
-                if fr and sv:
-                    out.append((fr, sv))
+                fr, term = (x.strip() for x in line.split("=", 1))
+                if fr and term:
+                    out.setdefault(fr.lower(), term)
     except FileNotFoundError:
         pass
     return out
 
 
-# ordlista.txt går före de inbyggda termerna om samma fras finns i båda
-GLOSSARY = _load_ordlista(ROOT / "ordlista.txt") + GLOSSARY
-_GLOSS = {}
-for _fr, _sv in GLOSSARY:
-    _GLOSS.setdefault(_fr.lower(), _sv)
-_GLOSS_RE = re.compile("|".join(re.escape(fr) for fr in sorted(_GLOSS, key=len, reverse=True)),
-                       re.IGNORECASE)
+def _compile(gloss: dict):
+    if not gloss:
+        return None
+    alts = "|".join(re.escape(fr) for fr in sorted(gloss, key=len, reverse=True))
+    # bara hela ord/fraser, så att t.ex. "regel" inte träffar inuti "regelée"
+    return re.compile(rf"(?<!\w)(?:{alts})(?!\w)", re.IGNORECASE)
 
 
-def mark_glossary(text: str) -> str:
-    """Azure 'dynamic dictionary': tvingar fram våra termer i översättningen (en träff i taget)."""
-    return _GLOSS_RE.sub(lambda m: f'<mstrans:dictionary translation="{_GLOSS[m.group(0).lower()]}">'
-                                    f'{m.group(0)}</mstrans:dictionary>', text)
+GLOSSARIES = {lang: _load_glossary(ROOT / cfg["file"]) for lang, cfg in LANGS.items()}
+_GLOSS_RE = {lang: _compile(g) for lang, g in GLOSSARIES.items()}
 
 
-# Sista putsningen på svenska ord som maskinöversättning brukar välja fel.
-SV_FIXES = [
-    (r"\bvindplattor\b", "vindflak"), (r"\bvindplatta\b", "vindflak"),
-    (r"\bvindskivor\b", "vindflak"), (r"\bvindskiva\b", "vindflak"),
-    (r"\bsnöpackningen\b", "snötäcket"), (r"\bsnöpackning\b", "snötäcke"),
-    (r"\bsnömanteln\b", "snötäcket"), (r"\bsnömantel\b", "snötäcke"),
-    (r"\bspontana avgångar\b", "naturligt utlösta laviner"),
-    (r"\bunder träning\b", "under bildning"), (r"\bi träning\b", "under bildning"),
-]
+def mark_glossary(text: str, lang: str = "sv") -> str:
+    """Azure 'dynamic dictionary': tvingar fram våra termer i översättningen."""
+    rx, gloss = _GLOSS_RE.get(lang), GLOSSARIES.get(lang, {})
+    if rx is None:
+        return text
+    return rx.sub(lambda m: f'<mstrans:dictionary translation="{gloss[m.group(0).lower()]}">'
+                            f'{m.group(0)}</mstrans:dictionary>', text)
 
 
-def polish(sv: str) -> str:
-    for pat, rep in SV_FIXES:
-        sv = re.sub(pat, rep, sv, flags=re.IGNORECASE)
-    return sv
+# Sista putsningen på ord som maskinöversättning brukar välja fel.
+FIXES = {
+    "sv": [
+        (r"\bvindplattor\b", "vindflak"), (r"\bvindplatta\b", "vindflak"),
+        (r"\bvindskivor\b", "vindflak"), (r"\bvindskiva\b", "vindflak"),
+        (r"\bplattorna\b", "flaken"), (r"\bplattor\b", "flak"),
+        (r"\bsnöpackningen\b", "snötäcket"), (r"\bsnöpackning\b", "snötäcke"),
+        (r"\bsnömanteln\b", "snötäcket"), (r"\bsnömantel\b", "snötäcke"),
+        (r"\bspontana avgångar\b", "naturligt utlösta laviner"),
+        (r"\bavgångar\b", "utlösningar"), (r"\bavgång\b", "utlösning"),
+        (r"\bunder träning\b", "under bildning"), (r"\bi träning\b", "under bildning"),
+        (r"\bfaregrad\b", "lavinfara"),
+    ],
+    "en": [
+        (r"\bwind plates\b", "wind slabs"), (r"\bwind plate\b", "wind slab"),
+        (r"\bwind boards\b", "wind slabs"), (r"\bwind board\b", "wind slab"),
+        (r"\bsnow cover mantle\b", "snowpack"), (r"\bsnow mantle\b", "snowpack"),
+        (r"\bspontaneous departures\b", "natural avalanches"),
+        (r"\bdepartures\b", "releases"), (r"\bdeparture\b", "release"),
+        (r"\bin training\b", "forming"), (r"\bunder training\b", "forming"),
+        (r"\brisk index\b", "danger level"),
+    ],
+}
+
+
+def polish(text: str, lang: str = "sv") -> str:
+    for pat, rep in FIXES.get(lang, []):
+        text = re.sub(pat, rep, text, flags=re.IGNORECASE)
+    return text
 
 
 # ---------------------------------------------------------------- API
@@ -250,33 +220,35 @@ def parse_bra(xml_bytes: bytes) -> dict:
 
 # ---------------------------------------------------------------- översättning
 
-def translate_azure(texts: dict, key: str, region: str) -> dict:
+def translate_azure(texts: dict, key: str, region: str, lang: str) -> dict:
     keys = list(texts)
     headers = {"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/json"}
     if region:
         headers["Ocp-Apim-Subscription-Region"] = region
     r = requests.post(
         "https://api.cognitive.microsofttranslator.com/translate",
-        params={"api-version": "3.0", "from": "fr", "to": "sv"},
-        headers=headers, json=[{"Text": mark_glossary(texts[k])} for k in keys], timeout=TIMEOUT)
+        params={"api-version": "3.0", "from": "fr", "to": LANGS[lang]["azure"]},
+        headers=headers, json=[{"Text": mark_glossary(texts[k], lang)} for k in keys], timeout=TIMEOUT)
     r.raise_for_status()
     return {k: t["translations"][0]["text"] for k, t in zip(keys, r.json())}
 
 
-def translate_deepl(texts: dict, key: str) -> dict:
+def translate_deepl(texts: dict, key: str, lang: str) -> dict:
     host = "api-free.deepl.com" if key.endswith(":fx") else "api.deepl.com"
     keys = list(texts)
-    gloss = "; ".join(f"{fr} = {sv}" for fr, sv in GLOSSARY)
+    gloss = "; ".join(f"{fr} = {t}" for fr, t in list(GLOSSARIES.get(lang, {}).items())[:80])
+    ctx = ("Lavinbulletin för Mont-Blanc. Använd svensk lavinterminologi: " if lang == "sv"
+           else "Avalanche bulletin for Mont Blanc. Use standard EAWS avalanche terminology: ")
     r = requests.post(
         f"https://{host}/v2/translate", headers={"Authorization": f"DeepL-Auth-Key {key}"},
-        json={"text": [texts[k] for k in keys], "source_lang": "FR", "target_lang": "SV",
-              "context": "Lavinbulletin för Mont-Blanc. Använd svensk lavinterminologi: " + gloss},
+        json={"text": [texts[k] for k in keys], "source_lang": "FR",
+              "target_lang": LANGS[lang]["deepl"], "context": ctx + gloss},
         timeout=TIMEOUT)
     r.raise_for_status()
     return {k: t["text"] for k, t in zip(keys, r.json()["translations"])}
 
 
-def translate(texts: dict) -> dict:
+def translate(texts: dict, lang: str) -> dict:
     """Delar upp i rader, översätter alla rader i ett anrop och sätter ihop igen."""
     if not texts:
         return {}
@@ -286,7 +258,7 @@ def translate(texts: dict) -> dict:
             if line.strip():
                 lines[f"{k}|{i}"] = line
             index.append((k, i, line))
-    tr = _translate_flat(lines)
+    tr = _translate_flat(lines, lang)
     if not tr:
         return {}
     out = {}
@@ -295,19 +267,19 @@ def translate(texts: dict) -> dict:
     return {k: "\n".join(v) for k, v in out.items()}
 
 
-def _translate_flat(texts: dict) -> dict:
+def _translate_flat(texts: dict, lang: str) -> dict:
     if not texts:
         return {}
     az = os.environ.get("AZURE_TRANSLATOR_KEY", "").strip()
     dl = os.environ.get("DEEPL_API_KEY", "").strip()
     if az:
-        out = translate_azure(texts, az, os.environ.get("AZURE_TRANSLATOR_REGION", "").strip())
+        out = translate_azure(texts, az, os.environ.get("AZURE_TRANSLATOR_REGION", "").strip(), lang)
     elif dl:
-        out = translate_deepl(texts, dl)
+        out = translate_deepl(texts, dl, lang)
     else:
         print("Ingen översättningsnyckel – visar franska texter.", file=sys.stderr)
         return {}
-    return {k: polish(v) for k, v in out.items()}
+    return {k: polish(v, lang) for k, v in out.items()}
 
 
 # ---------------------------------------------------------------- spara
@@ -355,11 +327,14 @@ def main() -> int:
 
         b = parse_bra(xml)
         if (previous and not args.force and previous.get("date_bulletin") == b["date_bulletin"]
-                and previous.get("amendement") == b["amendement"]):
+                and previous.get("amendement") == b["amendement"]
+                and all(lang in previous for lang in LANGS)):
             status.update(ok=True, message="Bulletinen är oförändrad sedan förra kontrollen.")
             return 0
 
-        b["sv"] = ({k: "[SV] " + v for k, v in b["fr"].items()} if args.offline else translate(b["fr"]))
+        for lang in LANGS:
+            b[lang] = ({k: f"[{lang.upper()}] " + v for k, v in b["fr"].items()} if args.offline
+                       else translate(b["fr"], lang))
         b["fetched"] = now_iso()
         b["images"] = {}
         IMG.mkdir(parents=True, exist_ok=True)
