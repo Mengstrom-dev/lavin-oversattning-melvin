@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -256,11 +256,12 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
 // ---------------------------------------------------------------- språkval
-let LANG = "sv", B = null, STATUS = null;
+// Engelska är standard. Har besökaren valt språk med flaggorna sparas valet i webbläsaren.
+let LANG = "en", B = null, STATUS = null;
 try {
   const q = new URLSearchParams(location.search).get("lang");
-  LANG = (q && STR[q]) ? q : (localStorage.getItem("lang") || "sv");
-  if (!STR[LANG]) LANG = "sv";
+  LANG = (q && STR[q]) ? q : (localStorage.getItem("lang") || "en");
+  if (!STR[LANG]) LANG = "en";
 } catch (e) {}
 const S = () => STR[LANG];
 const d = (iso, o) => { if (!iso) return ""; const x = new Date(iso); return isNaN(x) ? iso : x.toLocaleString(S().locale, o); };
