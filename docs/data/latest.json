@@ -1,17 +1,17 @@
 {
   "massif": "Mont-Blanc",
-  "date_bulletin": "2026-12-17T16:00:00",
-  "date_validite": "2026-12-18T18:00:00",
+  "date_bulletin": "2026-12-18T16:00:00",
+  "date_validite": "2026-12-19T18:00:00",
   "amendement": false,
   "risk": {
     "r1": 2,
-    "loc1": "<2800",
+    "loc1": "<2200",
     "r2": 3,
-    "loc2": ">2800",
-    "altitude": 2800,
+    "loc2": ">2200",
+    "altitude": 2200,
     "max": 3,
     "max_j2": 3,
-    "date_j2": "2026-12-19T00:00:00",
+    "date_j2": "2026-12-20T00:00:00",
     "label_j2": "Indice de risque marqué"
   },
   "slopes": {
@@ -25,50 +25,44 @@
     "NW": true
   },
   "fr": {
-    "risk_comment": "Au-dessus de 2800m indice de risque marqué, plus bas indice limité.",
-    "resume": "Départs spontanés : Peu probable à basse altitude\nDéclenchements skieurs : Formation de plaques à vent sous le vent de sud-ouest",
-    "naturel": "Peu probable à basse altitude",
-    "accidentel": "Formation de plaques à vent sous le vent de sud-ouest",
-    "trend_j2": "Le vent se poursuit, les instabilités sont encore présentes.",
-    "titre": "Fort Foehn dans les massifs avec des températures en baisses, formation de nouvelles instabilités en altitude",
-    "stabilite": "Fort Foehn dans les massifs avec des températures en baisses, formation de nouvelles instabilités en altitude\n\nDéclenchements provoqués :\n* Des plaques à vent se forment sous le vent de sud-ouest (large secteur sud, le vent varie de sud-ouest à sud-est dans la nuit). Plus on monte en altitude, plus ces instabilités sont nombreuses, et au-delà de 2800m, on peut les retrouver en toutes orientations, et parfois loin des crêtes. Taille 1 à 2 (petite à moyenne). Observables : Zones d'accumulations, fissures sous les skis, etc...\n* ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie. Cette dernière est difficilement sollicitable par un skieur, mais pourrait, dans le cas d'une avalanche en cascade, engendré une grande avalanche (taille 3).\n\nDéparts spontanés :\n* Rares départs de petites plaques à vent, très peu probable. Taille 1.\n* Des avalanches de glissement sont encore possibles en toute orientation (sur les pentes lisses/herbeuses), le risque est néanmoins en baisse avec la chute des températures. Ces plaques peuvent partir à toute heure du jour et de la nuit. Taille petite, rarement moyenne dans les versants nord où le manteau est plus épais. Taille 1 à 2.",
-    "qualite": "Enneigement :\nL'enneigement est normal pour la saison, voire excédentaire au-delà de 2100m. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Attention, en haute-montagne, les glaciers ne sont pas encore entièrement bouchés.\n\nQualité de la neige ce vendredi :\n- Neige croutée non portante en Ouest et Est jusqu'à haute altitude. Il n'y qu'en Sud que la croute de regel peut être portante. Ces versants ramollissent peu voire pas du tout à cause du vent.\n- En secteur Nord, le peu de neige \"poudreuse\" qu'il reste se trouve généralement en sortie de forêt (plus bas elle est croutée). Plus haut, le vent a fait son effet. Alternance de neige cartonnée, de neige dure et de zones en poudreuse dense\nLes crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement.",
-    "meteo": "Ciel très nuageux, le vent de sud-ouest est sensible. Les températures sont en baisse."
+    "risk_comment": "Au-dessus de 2200m indice de risque marqué, plus bas indice limité.",
+    "resume": "Départs spontanés : Départs sous les chutes de neige ventée, principalement le soir.\nDéclenchements skieurs : Formation de plaques à vent, de plus en plus bas en altitude.",
+    "naturel": "Départs sous les chutes de neige ventée, principalement le soir.",
+    "accidentel": "Formation de plaques à vent, de plus en plus bas en altitude.",
+    "trend_j2": "Les instabilités présentes dans la couche de neige fraîche sont toujours sollicitables.\nDimanche, la journée est couverte avec de petites ondées neigeuses qui circulent.",
+    "titre": "Fort vent avec quelques averses de neige. Formation de nouvelles instabilités dans le manteau neigeux.",
+    "stabilite": "Fort vent avec quelques averses de neige. Formation de nouvelles instabilités dans le manteau neigeux.\n\nDéclenchements provoqués :\n* Plaques à vent : En début de journée de samedi, les plaques sont principalement au-dessus de 2800 m (en tous versants), puis au fil de la journée, sous les nouvelles chutes de neige et le fort vent de Sud à Sud-Ouest, on peut retrouver ces plaques dès 2200 m. Ces instabilités sont présentes parfois loin des crêtes. Taille 1 à 2 (petite à moyenne).\nObservables : transport de neige par le vent, zones d'accumulation, fissures sous les skis ...\n* ATTENTION : Dans les ubacs d'altitude (au-delà de 2500m), une couche fragile persistante est enfouie. Cette dernière est difficilement sollicitable par un skieur, mais pourrait, dans le cas d'une avalanche en cascade, engendrer une grande avalanche (taille 3).\n\nDéparts spontanés :\n* Départs de neige fraîche : départs possibles au fil des chutes de neige ventées de la journée de samedi mais principalement en soirée sous les plus fortes intensités. Départs aussi possibles pendant une accalmie suite au transport de neige par le vent. Possibles en toutes orientations, au-dessus de 2200 m. Principalement taille 2 (moyenne).\n* Rares avalanches de glissement : possibles en toute orientation sous 2500 m dans les pentes raides et lisses (pentes herbeuses, dalles rocheuses). Taille 1 à 2.",
+    "qualite": "Enneigement :\nL'enneigement est normal voire légèrement excédentaire pour la saison à toutes altitudes. On peut chausser les skis à partir de 1300/1400m selon le secteur. À partir de 1800m, on retrouve les sous-couches. Attention, en haute-montagne, les glaciers ne sont pas encore entièrement bouchés. Les crêtes sont souvent pelées et une ancienne neige dure/glacée ressort alors régulièrement.\n\nQualité de la neige ce samedi :\n* En dessous de 1800 m : neige dense, humide en tous versants. Croûte de regel le matin.\n* Entre 1800 m et 2800 m : dans les versant Ouest à Sud, fine croûte de regel en surface sur fond dense. Dans les versants Nord à Est, neige restée froide variable : parfois un peu croûtée en surface sur un fond un peu plus meuble, ou cartonnée vers les crêtes, ou encore localement légère. En journée un peu de neige fraîche ventée s'ajoute à ce manteau neigeux.\n* Au-dessus de 2800 m : neige souvent dure, travaillée par le vent.",
+    "meteo": "Cile couvert en journée avec des averses qui circulent. Le soir, des précipitations plus intenses s'installent. Vent de Sud à Sud-Ouest fort."
   },
   "sat": [
-    "2",
-    "5"
+    "2"
   ],
   "snow": {
-    "date": "2026-12-17T00:00:00",
+    "date": "2026-12-18T00:00:00",
     "limite_nord": 1200,
     "limite_sud": 1200,
     "levels": [
       {
         "alt": 1500,
-        "n": 70,
-        "s": 45
+        "n": 65,
+        "s": 40
       },
       {
         "alt": 2000,
-        "n": 130,
-        "s": 120
+        "n": 120,
+        "s": 110
       },
       {
         "alt": 2500,
         "n": 170,
-        "s": 160
+        "s": 150
       }
     ]
   },
   "new_snow": {
     "altitude": 1800,
     "days": [
-      {
-        "date": "2026-12-14T00:00:00",
-        "min": 3,
-        "max": 7
-      },
       {
         "date": "2026-12-15T00:00:00",
         "min": 0,
@@ -92,7 +86,12 @@
       {
         "date": "2026-12-19T00:00:00",
         "min": 0,
-        "max": 2
+        "max": 1
+      },
+      {
+        "date": "2026-12-20T00:00:00",
+        "min": 15,
+        "max": 25
       }
     ]
   },
@@ -101,74 +100,74 @@
     "alt2": 4000,
     "steps": [
       {
-        "date": "2026-12-18T06:00:00",
-        "ff1": 50,
-        "dd1": "S",
-        "ff2": 100,
-        "dd2": "S",
-        "iso0": 2400,
-        "pn": -1,
-        "wx": 4,
-        "mer": -1
-      },
-      {
-        "date": "2026-12-18T12:00:00",
-        "ff1": 50,
-        "dd1": "S",
-        "ff2": 100,
-        "dd2": "S",
-        "iso0": 2200,
-        "pn": -1,
-        "wx": 4,
-        "mer": -1
-      },
-      {
-        "date": "2026-12-18T18:00:00",
-        "ff1": 35,
+        "date": "2026-12-19T06:00:00",
+        "ff1": 40,
         "dd1": "SO",
         "ff2": 70,
         "dd2": "SO",
-        "iso0": 2000,
+        "iso0": 1800,
         "pn": -1,
         "wx": 4,
         "mer": -1
       },
       {
-        "date": "2026-12-19T00:00:00",
-        "ff1": 35,
+        "date": "2026-12-19T12:00:00",
+        "ff1": 40,
+        "dd1": "S",
+        "ff2": 70,
+        "dd2": "SO",
+        "iso0": 1900,
+        "pn": 1500,
+        "wx": 81,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-19T18:00:00",
+        "ff1": 40,
+        "dd1": "S",
+        "ff2": 90,
+        "dd2": "SO",
+        "iso0": 2200,
+        "pn": 1700,
+        "wx": 81,
+        "mer": -1
+      },
+      {
+        "date": "2026-12-20T00:00:00",
+        "ff1": 25,
         "dd1": "SO",
-        "ff2": 60,
-        "dd2": "O",
-        "iso0": 1800,
-        "pn": 1400,
-        "wx": 61,
+        "ff2": 65,
+        "dd2": "S",
+        "iso0": 1600,
+        "pn": 1100,
+        "wx": 63,
         "mer": -1
       }
     ]
   },
   "sv": {
-    "risk_comment": "Över 2800m lavinfara 3 (betydande), lägsta lavinfara 2 (måttlig).",
-    "resume": "naturligt utlösta laviner: Osannolikt på låg höjd\nskidåkarutlösta laviner: bildning av vindflak under sydvästlig vind",
-    "naturel": "Osannolikt på låg höjd",
-    "accidentel": "bildning av vindflak under sydvästlig vind",
-    "trend_j2": "Vinden fortsätter, instabiliteter finns fortfarande.",
-    "titre": "Starka föhn i massiven med fallande temperaturer, bildning av nya instabiliteter på hög höjd",
-    "stabilite": "Starka föhn i massiven med fallande temperaturer, bildning av nya instabiliteter på hög höjd\n\nmänniskoutlösta laviner:\n* vindflak bildas under sydvästlig lä (vid sydlig sektor, vinden varierar från sydväst till sydost under natten). Ju högre du klättrar på hög höjd, desto fler är dessa instabiliteter, och bortom 2800 m kan du hitta dem i alla väderstreck, ibland långt från krön. Storlek 1 till 2 (liten till medel). tecken att hålla utkik efter: ansamlingsområden, skid-sprickor, etc...\n* VARNING: I nordsluttningar på hög höjd (bortom 2500 m) är en ihållande svagt lager begravd. Detta är svårt för en skidåkare att utlösa men skulle kunna, vid en lavin i kedjereaktion, orsaka en stor lavin (storlek 3).\n\nnaturligt utlösta laviner:\n* Sällsynta utlösningar av små vindflak, mycket osannolikt. Storlek 1.\n* glidlaviner fortfarande är möjliga i alla väderstreck (på slät/gräsbevuxet sluttningar), minskar risken ändå med temperaturfallet. dessa flak kan lossna när som helst på dygnet dag och natt. Liten storlek, sällan medium i nordsluttningar där pälsen är tjockare. Storlek 1 till 2.",
-    "qualite": "Snötäckning:\nSnötäckningen är normal för säsongen, till och med över 2100 m. man kan ta på sig skidorna från 1300/1400 m beroende på området. Från 1800 m finns underskikten. Var försiktig, i höga berg är glaciärerna ännu inte helt igensnöade.\n\nSnökvalitet nu på fredag:\n- Icke-bärande skorpbunden snö i väst och öster upp till hög höjd. Endast i söder kan återfrysningens jordskorpa bära. Dessa slutningar mjuknar knappt eller inte alls på grund av vinden.\n- I den norra sektorn finns den lilla \"pudersnö\" som finns kvar vanligtvis vid skogsutgången (längre ner är den skorpad). Högre upp har vinden haft sin effekt. Växelvis mellan packad snö, hård snö och täta pudersnö\nKrönen skalas ofta och en hård snö/glass kommer sedan regelbundet fram.",
-    "meteo": "Mycket molnig himmel, sydvästlig vind märks. Temperaturerna sjunker."
+    "risk_comment": "Över 2200 m lavinfara 3 (betydande), nedre lavinfara 2 (måttlig).",
+    "resume": "naturligt utlösta laviner: utlösningar under snöfall vindpåverkad, främst på kvällen.\nskidåkarutlösta laviner: bildning av vindflak, allt lägre på hög höjd.",
+    "naturel": "utlösningar under vindpåverkad snöfall, främst på kvällen.",
+    "accidentel": "bildning av vindflak, allt lägre på hög höjd.",
+    "trend_j2": "De instabiliteter som finns i det nysnö lagret är alltid utsatta för påfrestningar.\nPå söndagen är dagen mulen med små snödrivor som rör sig förbi.",
+    "titre": "hård vind med några snöskurar. Bildning av nya instabiliteter i snötäcket.",
+    "stabilite": "hård vind med några snöskurar. Bildning av nya instabiliteter i snötäcket.\n\nmänniskoutlösta laviner:\n* vindflak: Tidigt på lördagen är flaken huvudsakligen över 2800 m (i alla slutningar), och under hela dagen, under de nya snöfallen och fortets hård vind från söder till sydväst, kan dessa flak hittas så tidigt som 2200 m. Dessa instabiliteter förekommer ibland långt från krönen. Storlek 1 till 2 (liten till medel).\ntecken att hålla utkik efter: snödrev, ansamlingsområden, skid-sprickor...\n* VARNING: I nordsluttningar på hög höjd (bortom 2500 m) är en ihållande svagt lager begravd. Detta är svårt för en skidåkare att utlösa, men kan vid en lavin i kedjereaktion orsaka en stor lavin (storlek 3).\n\nnaturligt utlösta laviner:\n* nysnö utlösningar: utlösningar möjligt under blåsiga snöfall på lördag men främst på kvällen under de högsta intensiteterna. utlösningar också möjligt under en lugn period efter snödrev. Möjliga riktningar i alla väderstreck, över 2200 m. Huvudsakligen storlek 2 (medel).\n* Sällsynta glidlaviner: möjliga i alla väderstreck under 2500 m i branta sluttningar och släta områden (gräsbevuxna sluttningar, klippiga flak). Storlek 1 till 2.",
+    "qualite": "Snötäckning:\nSnötäckningen är normal eller till och med något överdriven för säsongen på alla höjder. man kan ta på sig skidorna från 1300/1400 m beroende på området. Från 1800 m finns underskikten. Var försiktig, i höga berg är glaciärerna ännu inte helt igensnöade. Krönen skalas ofta och en hård snö/glass kommer sedan regelbundet fram.\n\nSnökvalitet nu på lördag:\n* Under 1800 m: tät, våt snö i alla slutningar. smältfrysskare på morgonen.\n* Mellan 1800 m och 2800 m: på väst- till sydsluttningarna, fin yta smältfrysskare på tät botten. I nordsluttningar i öster förblir snön kall och variabel: ibland lätt skorpad på ytan på en något lösare botten, eller kartong mot krön, eller lokalt lätt. Under dagen bidrar lite nysnö vindpåverkad till denna snötäcke.\n* Över 2800 m: ofta hård snö, blåst av vinden.",
+    "meteo": "Himlen är mulen under dagen med skurar som cirkulerar. På kvällen lägger sig kraftigare nederbörd. Stark syd- till sydvästlig vind."
   },
   "en": {
-    "risk_comment": "Above 2800m, danger level 3 (considerable), lowest danger level 2 (moderate).",
-    "resume": "Natural avalanches: Unlikely at low altitude\nskier-triggered avalanches: formation of wind slabs under the southwest wind",
-    "naturel": "Unlikely at low altitude",
-    "accidentel": "formation of wind slabs southwest leeward",
-    "trend_j2": "The wind continues, instabilities are still present.",
-    "titre": "Fort foehn in the massifs with dropping temperatures, formation of new instabilities at altitude",
-    "stabilite": "Fort foehn in the massifs with dropping temperatures, formation of new instabilities at altitude\n\nhuman-triggered avalanches:\n* wind slabs are forming under the southwest wind (large southern sector, wind varies from southwest to southeast during the night). The higher you climb at altitude, the more numerous these instabilities are, and beyond 2800m, you can find them on all aspects, and sometimes far from the ridges. Size 1 to 2 (small to medium). Signs to watch for: wind-loaded areas, shooting cracks under skis, etc...\n* WARNING: In high-altitude north-facing slopes (above 2500m), a persistent weak layer is buried. This layer is difficult for a skier to trigger, but in the event of a step-down avalanche, it could cause a large avalanche (size 3).\n\nnatural avalanches:\n* Rare releases of small wind slabs, very unlikely. Size 1.\n* glide avalanches are still possible on all aspects (on smooth/grassy slopes), the risk is nevertheless decreasing with the drop in temperatures. these slabs can release at any time of day of day and night. Small size, rarely medium on north-facing slopes where the mantle is thicker. Size 1 to 2.",
-    "qualite": "Snow cover:\nSnow cover is normal for the season, even excessive above 2100m. skis can be worn from 1300/1400m depending on the area. From 1800m, the underlayers are found. Be careful, in high mountains, glaciers are not yet completely filled in.\n\nSnow quality this Friday:\n- Non-bearing crusted snow in the West and East up to high altitude. Only in the South can the refreeze crust be supportive. These slopes soften little or not at all due to the wind.\n- In the northern sector, the little \"powder\" snow that remains is generally found at the forest exit (the lower down it is crusted). Higher up, the wind has had its effect. Alternation of cardboard snow, hard snow, and dense powder areas\nThe ridges are often peeled and old hard snow/ice then regularly reappears.",
-    "meteo": "Very cloudy skies, the southwest wind is noticeable. Temperatures are dropping."
+    "risk_comment": "Above 2200m, danger level 3 (considerable), lower danger level 2 (moderate).",
+    "resume": "natural avalanches: releases under snowfall wind-affected, mainly in the evening.\nskier-triggered avalanches: formation of wind slabs, getting lower and lower at altitude.",
+    "naturel": "releases under snowfall wind-affected, mainly in the evening.",
+    "accidentel": "formation of wind slabs, increasingly lower at altitude.",
+    "trend_j2": "The instabilities present in the new snow layer are always subject to stress.\nOn Sunday, the day is overcast with small snowdrifts moving through.",
+    "titre": "strong wind with some snow showers. Formation of new instabilities in the snowpack.",
+    "stabilite": "strong wind with some snow showers. Formation of new instabilities in the snowpack.\n\nhuman-triggered avalanches:\n* wind slabs: Early on Saturday, the slabs are mainly above 2800 m (on all slopes), then throughout the day, under new snowfalls and strong wind from south to southwest, these slabs can be found as early as 2200 m. These instabilities are sometimes present far from the ridges. Size 1 to 2 (small to medium).\nsigns to watch for: wind transport of snow, wind-loaded areas, shooting cracks under skis...\n* WARNING: In high-altitude north-facing slopes (beyond 2500m), a persistent weak layer is buried. This layer is difficult for a skier to trigger, but could cause a large avalanche (size 3) in the event of a step-down avalanche.\n\nnatural avalanches:\n* New snow releases: possible releases during the windy snowfalls on Saturday but mainly in the evening under the strongest intensities. Releases also possible during a lull following wind transport of snow. Possible on all aspects, above 2200 m. Mainly size 2 (medium).\n* Rare glide avalanches: possible on all aspects under 2500 m on steep slopes and smooth (grassy slopes, rocky slabs). Size 1 to 2.",
+    "qualite": "Snow cover:\nThe snow cover is normal or even slightly excessive for the season at all altitudes. skis can be worn from 1300/1400m depending on the area. From 1800m, the underlayers are found. Be careful, in high mountains, glaciers are not yet completely filled in. The ridges are often peeled and old hard snow/ice then regularly resurfaces.\n\nSnow quality this Saturday:\n* Below 1800 m: dense, wet snow on all slopes. Melt-freeze crust in the morning.\n* Between 1800 m and 2800 m: on the west to south slopes, thin melt-freeze crust on the surface on a dense bottom. On the north-facing slopes to the east, snow remains cold and variable: sometimes slightly crusted on the surface on a slightly looser bottom, or cardboard towards the ridges, or locally light. During the day, a bit of new snow wind-affected adds to this snowpack.\n* Above 2800 m: often hard snow, blown by the wind.",
+    "meteo": "Sky overcast during the day with showers circulating. In the evening, heavier precipitation sets in. Strong South to Southwest wind."
   },
-  "fetched": "2026-12-17T16:14:47+00:00",
+  "fetched": "2026-12-18T16:12:41+00:00",
   "images": {
     "montagne-risques": "img/risk.png",
     "graphe-neige-fraiche": "img/nederbord.png"
