@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-22T16:25:11+00:00",
-  "ok": false,
-  "message": "Fel: HTTPSConnectionPool(host='public-api.meteofrance.fr', port=443): Max retries exceeded with url: /public/DPBRA/v1/massif/BRA?id-massif=3&format=xml (Caused by NewConnectionError(\"HTTPSConnection(host='public-api.meteofrance.fr', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+  "last_checked": "2026-12-22T17:49:21+00:00",
+  "ok": true,
+  "message": "Ny bulletin hämtad och översatt."
 }
